@@ -1,0 +1,273 @@
+---
+/**
+ * FitDecoded Privacy Policy — public URL required for the Google Play listing.
+ * Text in <span class="ph"> is a placeholder that must be confirmed before launch.
+ */
+import LegalPage from '../components/LegalPage.astro';
+import { COMPANY, CONTACT_EMAIL, mailto } from '../data/site';
+
+const toc = [
+  { id: 'introduction', label: '1. Introduction' },
+  { id: 'scope', label: '2. Scope' },
+  { id: 'information-we-collect', label: '3. Information we collect' },
+  { id: 'how-we-collect', label: '4. How we collect information' },
+  { id: 'how-we-use', label: '5. How we use information' },
+  { id: 'ai-features', label: '6. AI-powered features' },
+  { id: 'service-providers', label: '7. Service providers' },
+  { id: 'storage-security-retention', label: '8. Storage, security & retention' },
+  { id: 'sharing', label: '9. Sharing and disclosure' },
+  { id: 'your-rights', label: '10. Your rights' },
+  { id: 'account-deletion', label: '11. Account & data deletion' },
+  { id: 'children', label: "12. Children's privacy" },
+  { id: 'international', label: '13. International processing' },
+  { id: 'cookies', label: '14. Cookies & tracking' },
+  { id: 'changes', label: '15. Changes to this policy' },
+  { id: 'contact', label: '16. Contact us' },
+];
+---
+
+<LegalPage
+  title="Privacy Policy"
+  seoTitle="FitDecoded Privacy Policy"
+  eyebrow="FitDecoded · Legal"
+  description="How FitDecoded, the AI-powered fitness and wellness app by VERIQON TECHNOLOGIES, collects, uses, shares and protects your information, and how to access or delete your data."
+  effective="[Effective date — to be confirmed]"
+  updated="20 December 2026"
+  toc={toc}
+>
+  <h2 id="introduction">1. Introduction</h2>
+  <p>
+    This Privacy Policy explains how <strong>FitDecoded</strong> handles your personal information. FitDecoded is an
+    AI-powered fitness and wellness application owned and operated by <strong>{COMPANY.name}</strong>
+    ("we", "us", "our").
+  </p>
+  <p>
+    We want you to understand what information the app uses, why, who helps us process it, and the choices you have.
+    If anything here is unclear, please <a href="#contact">contact us</a>.
+  </p>
+
+  <h2 id="scope">2. Scope</h2>
+  <p>
+    This policy applies to the FitDecoded mobile application and related services we provide, such as account
+    sign-in, transactional emails and support (together, the "Services").
+  </p>
+  <p>
+    It does not cover the general {COMPANY.name} website, which is described in our
+    <a href="/privacy">website privacy notice</a>, or third-party services that have their own privacy policies.
+  </p>
+
+  <h2 id="information-we-collect">3. Information we collect</h2>
+  <p>We collect two kinds of information: information <strong>you choose to give us</strong>, and information <strong>collected automatically</strong> when you use the app.</p>
+
+  <h3>Information you provide</h3>
+  <ul>
+    <li><strong>Account information</strong> — such as your name and email address, used to create and secure your account.</li>
+    <li><strong>Profile information</strong> — details you choose to add to your profile to personalise the app.</li>
+    <li>
+      <strong>Fitness and wellness information</strong> — workout, activity, nutrition and other wellness information you
+      choose to enter or record in the app. This information can be sensitive, and you decide what to provide.
+    </li>
+    <li><strong>Messages to us</strong> — information you include when you contact support or send feedback.</li>
+  </ul>
+
+  <h3>Information collected automatically</h3>
+  <p>Where the app collects it, this may include:</p>
+  <ul>
+    <li><strong>App usage information</strong> — for example, which features are used and when.</li>
+    <li><strong>Device information</strong> — such as device model, operating system version and app version.</li>
+    <li><strong>Diagnostic and technical information</strong> — such as crash reports, error logs and performance data used to keep the app working.</li>
+  </ul>
+  <p>
+    <span class="ph">[To be confirmed: list the specific analytics or crash-reporting tools used, if any. Remove any category above that the app does not collect.]</span>
+  </p>
+
+  <h2 id="how-we-collect">4. How we collect information</h2>
+  <ul>
+    <li><strong>Directly from you</strong> — when you create an account, complete your profile, enter fitness or wellness information, or contact us.</li>
+    <li><strong>Automatically</strong> — through the app and our backend services when you use FitDecoded.</li>
+    <li>
+      <strong>From connected services</strong> — only if you choose to connect one.
+      <span class="ph">[To be confirmed: list any integrations (for example, Google Health Connect or Google Sign-In) if and when they are offered. Otherwise remove this item.]</span>
+    </li>
+  </ul>
+
+  <h2 id="how-we-use">5. How we use information</h2>
+  <p>We use your information to:</p>
+  <ul>
+    <li>create, secure and manage your account, and let you sign in;</li>
+    <li>provide the app's features, including storing and displaying the fitness and wellness information you record;</li>
+    <li>generate personalised fitness insights and guidance based on the information you provide;</li>
+    <li>send transactional emails, such as account verification, sign-in and password-reset messages;</li>
+    <li>respond to your support requests and feedback;</li>
+    <li>keep the Services reliable and secure, diagnose problems and prevent misuse;</li>
+    <li>improve the app, based on how features are used; and</li>
+    <li>comply with legal obligations.</li>
+  </ul>
+
+  <h2 id="ai-features">6. AI-powered features</h2>
+  <p>
+    FitDecoded uses artificial intelligence to generate insights, responses and recommendations. To do this, relevant
+    information you provide — such as your profile details, recorded activity, and the questions or prompts you enter
+    — may be processed by AI models to produce a result for you.
+  </p>
+  <ul>
+    <li>
+      AI processing may be carried out by a third-party AI service provider acting on our behalf.
+      <span class="ph">[To be confirmed: name the AI provider(s) used and whether they may retain or use submitted data.]</span>
+    </li>
+    <li>We send only the information needed to generate the result you asked for.</li>
+    <li>AI-generated content can be incomplete or inaccurate. Please use your judgement when acting on it.</li>
+  </ul>
+  <p class="callout">
+    <strong>Not medical advice.</strong> FitDecoded's insights and recommendations are for general fitness and
+    wellness information only. They are not a substitute for professional medical advice, diagnosis or treatment.
+    Talk to a qualified health professional before starting a new exercise or nutrition programme, especially if you
+    have a medical condition.
+  </p>
+
+  <h2 id="service-providers">7. Service providers</h2>
+  <p>
+    We use trusted service providers to run FitDecoded. They process information on our behalf and only for the
+    purposes we specify.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Provider</th><th scope="col">Purpose</th><th scope="col">Information involved</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Supabase</strong></td>
+          <td>Authentication, database and backend services</td>
+          <td>Account information, profile information, and the fitness and wellness information you store in the app</td>
+        </tr>
+        <tr>
+          <td><strong>Brevo</strong></td>
+          <td>Delivery of transactional emails</td>
+          <td>Your email address, name and the content of the transactional email</td>
+        </tr>
+        <tr>
+          <td><strong>AI service provider</strong></td>
+          <td>Generating AI-powered insights and responses</td>
+          <td>Information needed for the request you make <span class="ph">[provider to be confirmed]</span></td>
+        </tr>
+        <tr>
+          <td><strong>Google services</strong></td>
+          <td><span class="ph">[Only if integrated — e.g. Google Play distribution, Google Sign-In. Remove if not used.]</span></td>
+          <td><span class="ph">[To be confirmed]</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Each provider handles information under its own privacy terms. We choose providers that offer appropriate
+    safeguards for the information they process for us.
+  </p>
+
+  <h2 id="storage-security-retention">8. Data storage, security and retention</h2>
+  <h3>Storage</h3>
+  <p>
+    Your account and app information is stored using our backend provider, Supabase.
+    <span class="ph">[To be confirmed: hosting region of the Supabase project.]</span>
+  </p>
+  <h3>Security</h3>
+  <p>
+    We take reasonable technical and organisational measures to protect your information, such as limiting access to
+    people and systems that need it. However, no method of transmission or storage is completely secure, and we cannot
+    guarantee absolute security.
+  </p>
+  <h3>Retention</h3>
+  <p>
+    We keep your information for as long as your account is active, or as long as needed to provide the Services.
+    When you delete your account, we delete or anonymise your personal information within
+    <span class="ph">[retention period — to be confirmed, e.g. 30 days]</span>, except where we must keep some
+    information longer to meet legal obligations, resolve disputes or prevent fraud.
+  </p>
+
+  <h2 id="sharing">9. Information sharing and disclosure</h2>
+  <p>We share personal information only in the following situations:</p>
+  <ul>
+    <li><strong>Service providers</strong> — with the providers described in <a href="#service-providers">section 7</a>, so they can operate the Services for us.</li>
+    <li><strong>Legal requirements</strong> — when required by law, regulation, legal process or a valid request from a public authority.</li>
+    <li><strong>Protection</strong> — when reasonably necessary to protect the rights, safety or property of our users, the public or {COMPANY.name}.</li>
+    <li><strong>Business changes</strong> — if FitDecoded or {COMPANY.name} is involved in a merger, acquisition or sale of assets, in which case this policy will continue to apply to your information or you will be notified.</li>
+    <li><strong>With your consent</strong> — in any other case where you have asked us to, or agreed.</li>
+  </ul>
+
+  <h2 id="your-rights">10. Your rights</h2>
+  <p>Depending on where you live, you may have the right to:</p>
+  <ul>
+    <li><strong>Access</strong> the personal information we hold about you;</li>
+    <li><strong>Correct</strong> information that is inaccurate or incomplete;</li>
+    <li><strong>Delete</strong> your account and personal information;</li>
+    <li><strong>Withdraw consent</strong> where we rely on your consent — for example, by no longer entering certain wellness information, or by deleting it;</li>
+    <li><strong>Object to or restrict</strong> certain processing, or request a copy of your information in a portable format, where applicable law provides these rights.</li>
+  </ul>
+  <p>
+    You can update much of your information directly in the app. To make any other request, contact us as described in
+    <a href="#contact">section 16</a>. We may need to verify your identity before acting on a request, and we will
+    respond within the time required by applicable law.
+  </p>
+
+  <h2 id="account-deletion">11. Account and data deletion</h2>
+  <p>You can ask us to delete your FitDecoded account and associated personal information at any time.</p>
+  <ul>
+    <li>
+      <strong>In the app:</strong> <span class="ph">[To be confirmed: describe the in-app path, e.g. Settings → Account → Delete account. Remove if not available.]</span>
+    </li>
+    <li>
+      <strong>By email:</strong> send a request to <a href={mailto('FitDecoded account deletion request')}>{CONTACT_EMAIL}</a>
+      with the subject "FitDecoded account deletion request", from the email address linked to your account.
+    </li>
+  </ul>
+  <p>
+    Once we have verified the request, we delete your account and personal information as described in
+    <a href="#storage-security-retention">section 8</a>. Deletion is permanent and cannot be undone. You do not need to
+    have the app installed to request deletion.
+  </p>
+
+  <h2 id="children">12. Children's privacy and age restrictions</h2>
+  <p>
+    FitDecoded is not intended for children. You must be at least
+    <span class="ph">[minimum age — to be confirmed, e.g. 13, or higher where local law requires]</span>
+    to use the app. We do not knowingly collect personal information from children below this age. If you believe a
+    child has given us personal information, please contact us and we will delete it.
+  </p>
+
+  <h2 id="international">13. International data processing</h2>
+  <p>
+    Our service providers may process and store information in countries other than the one where you live. Those
+    countries may have data protection laws that differ from yours. Where required, we rely on appropriate safeguards
+    offered by our providers for these transfers.
+  </p>
+
+  <h2 id="cookies">14. Cookies and tracking</h2>
+  <p>
+    <strong>In the app:</strong> FitDecoded may store small amounts of information on your device — such as a sign-in
+    session token — so you stay signed in and the app works correctly.
+    <span class="ph">[To be confirmed: state whether the app uses any advertising or analytics tracking. If none, say so here.]</span>
+  </p>
+  <p>
+    <strong>On our website:</strong> the {COMPANY.name} website does not currently set cookies or use analytics or
+    advertising trackers. See our <a href="/cookies">cookie policy</a> for details.
+  </p>
+
+  <h2 id="changes">15. Changes to this Privacy Policy</h2>
+  <p>
+    We may update this policy as FitDecoded changes or as legal requirements change. We will update the "Last updated"
+    date at the top of this page, and for significant changes we will notify you through the app or by email before
+    they take effect.
+  </p>
+
+  <h2 id="contact">16. Contact us</h2>
+  <p>For privacy questions, requests or complaints about FitDecoded, contact:</p>
+  <p>
+    <strong>{COMPANY.name}</strong><br />
+    Email: <a href={mailto('FitDecoded privacy question')}>{CONTACT_EMAIL}</a><br />
+    Address: <span class="ph">[Registered business address — to be confirmed]</span>
+  </p>
+  <p>
+    You can also use our <a href="/contact?topic=privacy">contact form</a>. If you are not satisfied with our response,
+    you may have the right to complain to your local data protection authority.
+  </p>
+</LegalPage>
