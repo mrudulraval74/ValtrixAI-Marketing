@@ -1,65 +1,99 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import LegalPage from '../components/LegalPage.astro';
+import { COMPANY, CONTACT_EMAIL, mailto } from '../data/site';
+
+const toc = [
+  { id: 'who-we-are', label: 'Who we are' },
+  { id: 'scope', label: 'Scope' },
+  { id: 'website', label: 'This website' },
+  { id: 'valtrix', label: 'Valtrix' },
+  { id: 'fitdecoded', label: 'FitDecoded' },
+  { id: 'sharing', label: 'Sharing' },
+  { id: 'retention', label: 'Retention & security' },
+  { id: 'your-choices', label: 'Your choices' },
+  { id: 'changes', label: 'Changes' },
+  { id: 'contact', label: 'Contact' },
+];
 ---
 
-<Layout
-  title="Privacy Policy | Enterprise Data Protection | VERIQON TECHNOLOGIES"
-  description="VERIQON TECHNOLOGIES Privacy Policy. Learn about our strict enterprise data protection standards, zero telemetry in private mode, and dedicated tenant data isolation for VERIQON ONE."
+<LegalPage
+  title="Privacy Policy"
+  description="How VERIQON TECHNOLOGIES handles personal information across its website and its products, Valtrix and FitDecoded."
+  updated="20 December 2026"
+  toc={toc}
 >
-  <div class="container" style="padding-top: 2.5rem; padding-bottom: 5rem;">
-    <Breadcrumbs items={[{ label: 'Privacy Policy' }]} />
+  <h2 id="who-we-are">Who we are</h2>
+  <p>
+    This website is operated by <strong>{COMPANY.name}</strong> ("we", "us"). We build and own software products,
+    including <strong>Valtrix</strong> and <strong>FitDecoded</strong>. This policy explains what information we
+    handle, why, and the choices you have.
+  </p>
 
-    <header class="section-hero" style="padding-top: 1rem; padding-bottom: 2.5rem; text-align: left;">
-      <div class="badge">
-        <span class="badge-dot"></span> Compliance &amp; Trust
-      </div>
-      <h1 class="heading-xl" style="margin-top: 0.75rem;">Privacy Policy</h1>
-      <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">
-        Effective Date: November 2026 &bull; VERIQON TECHNOLOGIES
-      </p>
-    </header>
+  <h2 id="scope">Scope</h2>
+  <p>
+    This policy covers this website and provides an overview for each of our products. Where a product has its own,
+    more detailed privacy notice, that notice applies to the product and takes precedence for it.
+  </p>
 
-    <div class="card legal-content" style="max-width: 900px; padding: 2.5rem; display: flex; flex-direction: column; gap: 2rem; line-height: 1.8;">
-      <section>
-        <h2 class="heading-md">1. Commitment to Enterprise Privacy</h2>
-        <p>
-          At <strong>VERIQON TECHNOLOGIES</strong>, we engineer our software verification products around the foundational principle of zero-trust data isolation. We recognize that application codebases, test fixtures, API schemas, and proprietary database architectures represent our enterprise customers' most sensitive intellectual property.
-        </p>
-      </section>
+  <h2 id="website">This website</h2>
+  <h3>What we collect</h3>
+  <ul>
+    <li><strong>No accounts or tracking.</strong> This website does not offer user accounts and does not use analytics or advertising trackers.</li>
+    <li><strong>Messages you send us.</strong> Our contact form does not transmit data to our servers. It prepares an email in your own email app; if you send it, we receive the details you chose to include (such as your name, email address and message).</li>
+    <li><strong>Technical data.</strong> Like any website, the servers that host it receive standard technical information (such as IP address, browser type and the pages requested) in order to deliver pages and keep the service secure.</li>
+    <li><strong>Web fonts.</strong> Pages load fonts from Google Fonts, which means your browser connects to Google's servers, and Google receives your IP address and browser information as part of that request.</li>
+  </ul>
+  <h3>How we use it</h3>
+  <p>
+    We use the information you send us only to respond to your enquiry and to follow up on it. Technical data is used
+    by our hosting provider to operate and secure the website.
+  </p>
 
-      <section>
-        <h2 class="heading-md">2. Marketing Site Data Collection</h2>
-        <p>
-          This website does not deploy invasive third-party tracking pixels, biometric identifiers, or cross-site tracking cookies. When you voluntarily submit inquiries via our demonstration or walkthrough request forms, the contact details provided are utilized solely for scheduling technical architecture reviews and enterprise evaluations.
-        </p>
-      </section>
+  <h2 id="valtrix">Valtrix</h2>
+  <p>
+    Valtrix is an enterprise platform used by organisations. When an organisation uses Valtrix, the handling of the
+    data processed within the platform is governed by the agreement between that organisation and {COMPANY.name}.
+    For questions about a specific deployment, please contact us or your organisation's administrator.
+  </p>
 
-      <section>
-        <h2 class="heading-md">3. Zero Application Telemetry in Private Deployments</h2>
-        <p>
-          For enterprise, on-premises, and self-hosted VPC instances of <strong>VERIQON ONE</strong>:
-        </p>
-        <ul style="margin-left: 1.5rem; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-secondary);">
-          <li>No proprietary customer source code, requirements documentation, or test execution artifacts are transmitted to public LLM providers unless explicitly configured by the customer.</li>
-          <li>Local model execution options (via internal enterprise gateways or self-hosted reasoning nodes) ensure that 100% of synthesis and execution logic remains on customer-controlled hardware.</li>
-          <li>Cryptographic audit trails and database inspection logs remain exclusively within the customer's owned infrastructure.</li>
-        </ul>
-      </section>
+  <h2 id="fitdecoded">FitDecoded</h2>
+  <p>
+    FitDecoded is a fitness and wellness app that is currently in development. Fitness and wellness information can be
+    personal, and we intend to handle it with care.
+  </p>
+  <p class="callout">
+    A dedicated FitDecoded privacy notice will be published on this page before the app becomes available on Google
+    Play. It will describe what information the app collects, why it is collected, whether and with whom it is shared,
+    how long it is kept, and how you can access or delete it.
+  </p>
 
-      <section>
-        <h2 class="heading-md">4. Data Retention &amp; Customer Rights</h2>
-        <p>
-          You may request deletion, verification, or review of any submitted contact information at any time by contacting our data protection officer directly at <a href="mailto:privacy@veriqon.com" style="color: var(--royal-blue); text-decoration: underline;">privacy@veriqon.com</a>.
-        </p>
-      </section>
+  <h2 id="sharing">Sharing</h2>
+  <p>
+    We share personal information only with service providers that help us operate this website (such as our hosting
+    provider), or where we are required to by law.
+  </p>
 
-      <section>
-        <h2 class="heading-md">5. Security Governance</h2>
-        <p>
-          VERIQON TECHNOLOGIES enforces strict access controls, multi-factor authentication, end-to-end encryption for data in transit and at rest, and regular third-party security audits across all managed infrastructure.
-        </p>
-      </section>
-    </div>
-  </div>
-</Layout>
+  <h2 id="retention">Retention & security</h2>
+  <p>
+    We keep enquiry emails for as long as needed to respond and to maintain a record of our correspondence, and we
+    take reasonable measures to protect the information we hold.
+  </p>
+
+  <h2 id="your-choices">Your choices</h2>
+  <p>
+    You can ask us what personal information we hold about you, and ask us to correct or delete it, by contacting us
+    using the details below. Depending on where you live, you may have additional rights under applicable law.
+  </p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>
+    We will update this policy as our website and products change — including when FitDecoded launches. The date at
+    the top of the page shows when it was last updated.
+  </p>
+
+  <h2 id="contact">Contact</h2>
+  <p>
+    For privacy questions or requests, email <a href={mailto('Privacy request')}>{CONTACT_EMAIL}</a> with the subject
+    "Privacy request", or use our <a href="/contact?topic=privacy">contact form</a>.
+  </p>
+</LegalPage>

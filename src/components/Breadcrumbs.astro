@@ -27,17 +27,17 @@ const { items } = Astro.props;
     align-items: center;
     gap: 0.5rem;
     font-size: 0.85rem;
-    color: var(--text-muted);
+    color: var(--crumb-muted, var(--text-muted));
     margin-bottom: 2rem;
   }
 
   .breadcrumbs a {
-    color: var(--text-secondary);
+    color: var(--crumb-link, var(--text-secondary));
     transition: color 0.15s ease;
   }
 
   .breadcrumbs a:hover {
-    color: var(--royal-blue);
+    color: var(--crumb-hover, var(--royal-blue));
   }
 
   .breadcrumb-sep {
@@ -45,7 +45,7 @@ const { items } = Astro.props;
   }
 
   .current-crumb {
-    color: var(--text-primary);
+    color: var(--crumb-current, var(--text-primary));
     font-weight: 600;
   }
 </style>

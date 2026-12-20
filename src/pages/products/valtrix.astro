@@ -1,0 +1,510 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import StudioMockup from '../../components/StudioMockup.astro';
+import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import Icon from '../../components/Icon.astro';
+import { COMPANY, PRODUCTS } from '../../data/site';
+import { studios, architectureTiers, coreCapabilities, solutions, securityPillars } from '../../data/valtrix';
+
+const product = PRODUCTS.valtrix;
+const site = (Astro.site?.href ?? 'https://veriqontechnologies.in/').replace(/\/$/, '');
+
+const deeperLinks = [
+  { title: 'Platform architecture', href: '/platform', desc: 'The four-tier quality fabric in detail.' },
+  { title: 'All testing studios', href: '/ai-studios', desc: 'Capabilities of each specialist studio.' },
+  { title: 'Solutions', href: '/solutions', desc: 'Common quality challenges and how Valtrix addresses them.' },
+  { title: 'Industries', href: '/industries', desc: 'How Valtrix applies across sectors.' },
+  { title: 'Enterprise architecture', href: '/enterprise', desc: 'Deployment, identity and access control.' },
+  { title: 'Resources & FAQ', href: '/resources', desc: 'Technical topics and frequently asked questions.' },
+];
+
+const jsonLd = [
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${site}/products/valtrix/#software`,
+    name: product.name,
+    alternateName: product.alias,
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: product.category,
+    operatingSystem: 'Web',
+    url: `${site}/products/valtrix/`,
+    description: product.summary,
+    publisher: { '@id': `${site}/#organization` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: `${site}/products/` },
+      { '@type': 'ListItem', position: 3, name: product.name, item: `${site}/products/valtrix/` },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Valtrix — Enterprise Quality Engineering Platform"
+  description="Valtrix (VERIQON ONE) by VERIQON TECHNOLOGIES is an AI-powered enterprise quality engineering platform with AI, automation, API, ETL/data, performance, security and manual testing studios."
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="vx-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Products', href: '/products' }, { label: product.name }]} />
+      <div class="vx-hero-grid">
+        <div>
+          <p class="vx-kicker"><span class="vx-mark" aria-hidden="true"></span>{product.category}</p>
+          <h1 class="vx-title">Valtrix</h1>
+          <p class="vx-tagline">Quality, engineered from requirement to release.</p>
+          <p class="vx-lead">
+            Valtrix — also known as <strong>VERIQON ONE</strong> — is a unified quality engineering platform that
+            connects requirements, test design, self-healing automation, API and data validation, performance and
+            security testing in one governed workspace.
+          </p>
+          <div class="btn-row vx-actions">
+            <a href="/request-demo" class="btn btn-cyan">Request a demo</a>
+            <a href="#studios" class="btn btn-dark">Explore the studios</a>
+          </div>
+          <p class="vx-by">A product of {COMPANY.name}</p>
+        </div>
+        <ul class="vx-facts" aria-label="Valtrix at a glance">
+          <li><span>7</span>specialist testing studios</li>
+          <li><span>1</span>governed workspace from requirement to defect</li>
+          <li><span>AI</span>assisted design, with human review gates</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Console preview -->
+  <section class="vx-console">
+    <div class="container">
+      <StudioMockup studioName="Unified Platform Console" stageBadge="PLATFORM PREVIEW" />
+      <p class="illustrative-note">Illustrative product interface. Figures shown are sample data.</p>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="section">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Platform capabilities"
+        title="Everything quality engineering needs, in one place"
+        lead="Valtrix replaces disconnected tools with a single platform that keeps requirements, tests, runs and defects linked."
+      />
+      <div class="grid-3">
+        {coreCapabilities.map((c) => (
+          <div class="card">
+            <span class="chip">{c.badge}</span>
+            <h3 class="card-title vx-card-title">{c.title}</h3>
+            <p class="card-text">{c.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Studios -->
+  <section class="section section-alt" id="studios">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Specialist studios"
+        title="Seven purpose-built testing studios"
+        lead="Each studio is engineered for its own verification domain and shares one platform for data, access control and reporting."
+      />
+      <div class="studio-grid">
+        {studios.map((s, i) => (
+          <a href={s.href} class="studio-card" id={s.id}>
+            <span class="studio-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="studio-name">{s.title}</h3>
+            <p class="studio-tag">{s.tagline}</p>
+            <p class="card-text">{s.desc}</p>
+            <ul class="check-list studio-caps">
+              {s.capabilities.slice(0, 3).map((c) => <li>{c}</li>)}
+            </ul>
+            <span class="text-link">View {s.title} <Icon name="arrow" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section class="section section-dark vx-arch">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Platform architecture"
+        title="A four-tier quality fabric"
+        lead="Modular services designed for predictability, security and scale."
+      />
+      <ol class="arch-list">
+        {architectureTiers.map((t) => (
+          <li class="arch-item">
+            <span class="arch-step">{t.step}</span>
+            <div>
+              <h3 class="arch-title">{t.title}</h3>
+              <p class="arch-desc">{t.desc}</p>
+              <div class="chip-row">
+                {t.capabilities.map((c) => <span class="arch-chip">{c}</span>)}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="text-center mt-lg">
+        <a href="/platform" class="btn btn-dark">Platform architecture in detail</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Interface gallery -->
+  <section class="section section-alt">
+    <div class="container">
+      <ScreenshotGallery />
+      <p class="illustrative-note">Illustrative product interface. Figures shown are sample data.</p>
+    </div>
+  </section>
+
+  <!-- Solutions -->
+  <section class="section">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Enterprise solutions"
+        title="Built for the problems quality teams actually face"
+      />
+      <div class="grid-3">
+        {solutions.map((s) => (
+          <div class="card solution-card">
+            <h3 class="card-title">{s.title}</h3>
+            <p class="sol-label">The challenge</p>
+            <p class="card-text">{s.problem}</p>
+            <p class="sol-label">With Valtrix</p>
+            <p class="card-text">{s.solution}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-center mt-lg">
+        <a href="/solutions" class="text-link">See all solutions <Icon name="arrow" size={16} /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Security -->
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Security & trust"
+        title="Designed for environments where data matters"
+        lead="Your code, requirements and test data are treated as sensitive by default."
+      />
+      <div class="grid-3">
+        {securityPillars.map((p) => (
+          <div class="card">
+            <div class="icon-tile"><Icon name="shield" /></div>
+            <h3 class="card-title">{p.title}</h3>
+            <p class="card-text">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-center mt-lg">
+        <a href="/security" class="text-link">Security & trust architecture <Icon name="arrow" size={16} /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Explore further -->
+  <section class="section">
+    <div class="container">
+      <SectionHeader eyebrow="Go deeper" title="Explore Valtrix in detail" />
+      <div class="grid-3">
+        {deeperLinks.map((l) => (
+          <a href={l.href} class="card link-card">
+            <h3 class="card-title">{l.title}</h3>
+            <p class="card-text">{l.desc}</p>
+            <span class="text-link">Open <Icon name="arrow" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    eyebrow="Valtrix demo"
+    title="See Valtrix on your own quality workflow"
+    subtitle="Request a walkthrough with the VERIQON TECHNOLOGIES team, focused on the studios that matter to you."
+    primaryCtaText="Request a demo"
+    primaryCtaHref="/request-demo"
+    secondaryCtaText="Contact us"
+    secondaryCtaHref="/contact?topic=valtrix"
+  />
+</Layout>
+
+<style>
+  .vx-hero {
+    position: relative;
+    overflow: hidden;
+    color: #FFFFFF;
+    padding: clamp(32px, 5vw, 56px) 0 clamp(120px, 14vw, 180px);
+    background:
+      radial-gradient(800px 420px at 90% 0%, rgba(8, 197, 232, 0.26), transparent 60%),
+      linear-gradient(180deg, #061B36 0%, #0A2547 100%);
+  }
+
+  .vx-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: end;
+  }
+
+  .vx-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
+  .vx-mark {
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+    background: var(--cyan);
+    border-radius: 2px;
+  }
+
+  .vx-title {
+    margin-top: 14px;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    color: #FFFFFF;
+  }
+
+  .vx-tagline {
+    margin-top: 14px;
+    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--light-silver);
+  }
+
+  .vx-lead {
+    margin-top: 18px;
+    max-width: 640px;
+    font-size: clamp(1rem, 1.4vw, 1.12rem);
+    line-height: 1.75;
+    color: var(--text-on-dark-muted);
+  }
+
+  .vx-lead strong {
+    color: #FFFFFF;
+  }
+
+  .vx-actions {
+    margin-top: 30px;
+  }
+
+  .vx-by {
+    margin-top: 22px;
+    font-size: 13px;
+    color: var(--text-on-dark-muted);
+  }
+
+  .vx-facts {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+  }
+
+  .vx-facts li {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(8, 197, 232, 0.2);
+    font-size: 14px;
+    color: var(--text-on-dark-muted);
+  }
+
+  .vx-facts span {
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--cyan);
+    letter-spacing: -0.02em;
+  }
+
+  .vx-console {
+    margin-top: clamp(-150px, -11vw, -90px);
+    position: relative;
+    z-index: 1;
+  }
+
+  .illustrative-note {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .vx-card-title {
+    margin-top: 14px;
+  }
+
+  .studio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: clamp(18px, 2.5vw, 24px);
+  }
+
+  .studio-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 28px;
+    border-radius: var(--radius-md);
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+  }
+
+  .studio-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(8, 197, 232, 0.5);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .studio-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--royal-blue);
+  }
+
+  .studio-name {
+    font-size: 1.25rem;
+    margin-top: 4px;
+  }
+
+  .studio-tag {
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--royal-blue);
+    margin-bottom: 6px;
+  }
+
+  .studio-caps {
+    margin: 14px 0 18px;
+  }
+
+  .studio-caps li {
+    font-size: 13.5px;
+  }
+
+  .studio-card .text-link {
+    margin-top: auto;
+  }
+
+  .arch-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(18px, 2.5vw, 24px);
+  }
+
+  .arch-item {
+    display: flex;
+    gap: 20px;
+    padding: 28px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .arch-step {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--cyan);
+    border: 1px solid rgba(8, 197, 232, 0.35);
+    background: rgba(8, 197, 232, 0.08);
+  }
+
+  .arch-title {
+    font-size: 1.12rem;
+    color: #FFFFFF;
+  }
+
+  .arch-desc {
+    margin: 8px 0 16px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--text-on-dark-muted);
+  }
+
+  .arch-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    color: var(--light-silver);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .solution-card .card-title {
+    margin-bottom: 14px;
+  }
+
+  .sol-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--royal-blue) !important;
+    margin: 12px 0 4px;
+  }
+
+  .link-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .link-card .text-link {
+    margin-top: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .vx-hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .vx-facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .arch-list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .vx-facts {
+      grid-template-columns: 1fr;
+    }
+    .arch-item {
+      flex-direction: column;
+      padding: 22px;
+    }
+  }
+</style>

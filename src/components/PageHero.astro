@@ -1,0 +1,39 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  breadcrumbs?: { label: string; href?: string }[];
+  centered?: boolean;
+}
+
+const { eyebrow, title, lead, breadcrumbs, centered = false } = Astro.props;
+---
+
+<section class={`page-hero ${centered ? 'is-centered' : ''}`}>
+  <div class="container">
+    {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 class="heading-xl">{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .is-centered {
+    text-align: center;
+  }
+
+  .is-centered h1,
+  .is-centered .lead {
+    margin-inline: auto;
+  }
+
+  .is-centered :global(.breadcrumbs),
+  .is-centered :global(.btn-row) {
+    justify-content: center;
+  }
+</style>

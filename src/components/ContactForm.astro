@@ -1,0 +1,180 @@
+---
+/**
+ * Contact form without a backend.
+ * The site is static, so on a valid submit the form composes an email in the
+ * visitor's own mail app (mailto:). It never claims a message was sent.
+ * To use a form service later, set `action` and remove the mailto handler.
+ */
+import { CONTACT_EMAIL } from '../data/site';
+
+const TOPICS = [
+  { value: 'general', label: 'General company enquiry' },
+  { value: 'valtrix-demo', label: 'Valtrix — request a demo' },
+  { value: 'valtrix', label: 'Valtrix — product question' },
+  { value: 'fitdecoded', label: 'FitDecoded — product question' },
+  { value: 'fitdecoded-support', label: 'FitDecoded — app support' },
+  { value: 'partnership', label: 'Business & partnerships' },
+  { value: 'privacy', label: 'Privacy or data request' },
+  { value: 'other', label: 'Something else' },
+] as const;
+
+interface Props {
+  defaultTopic?: (typeof TOPICS)[number]['value'];
+  idPrefix?: string;
+}
+
+const { defaultTopic = 'general', idPrefix = 'cf' } = Astro.props;
+const id = (name: string) => `${idPrefix}-${name}`;
+---
+
+<form class="form-layout contact-form" data-contact-form data-email={CONTACT_EMAIL} novalidate>
+  <div class="form-row">
+    <div class="form-group">
+      <label for={id('name')}>Full name <span aria-hidden="true">*</span></label>
+      <input class="input-field" type="text" id={id('name')} name="name" autocomplete="name" required aria-describedby={id('name-error')} />
+      <span class="field-error" id={id('name-error')}>Please enter your name.</span>
+    </div>
+    <div class="form-group">
+      <label for={id('email')}>Email address <span aria-hidden="true">*</span></label>
+      <input class="input-field" type="email" id={id('email')} name="email" autocomplete="email" required aria-describedby={id('email-error')} />
+      <span class="field-error" id={id('email-error')}>Please enter a valid email address.</span>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for={id('org')}>Company <span class="muted">(optional)</span></label>
+      <input class="input-field" type="text" id={id('org')} name="organization" autocomplete="organization" />
+    </div>
+    <div class="form-group">
+      <label for={id('topic')}>Topic</label>
+      <select class="input-field" id={id('topic')} name="topic">
+        {TOPICS.map((t) => (
+          <option value={t.value} selected={t.value === defaultTopic}>{t.label}</option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for={id('message')}>Message <span aria-hidden="true">*</span></label>
+    <textarea class="input-field" id={id('message')} name="message" rows="5" required minlength="10" aria-describedby={id('message-error')}></textarea>
+    <span class="field-error" id={id('message-error')}>Please write a short message (at least 10 characters).</span>
+  </div>
+
+  <p class="field-hint">
+    Required fields are marked <span aria-hidden="true">*</span>. Submitting opens your email app with this message addressed to
+    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Nothing is sent until you press send there.
+  </p>
+
+  <button type="submit" class="btn btn-primary">Compose email</button>
+
+  <div class="form-status" role="status" aria-live="polite" hidden></div>
+</form>
+
+<style>
+  .field-hint a {
+    color: var(--royal-blue);
+    font-weight: 600;
+    word-break: break-all;
+  }
+
+  .form-status {
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    line-height: 1.6;
+    background: var(--ice-blue);
+    border: 1px solid rgba(8, 119, 232, 0.25);
+    color: var(--text-primary);
+  }
+
+  .form-status.is-error {
+    background: #FEF2F2;
+    border-color: #FECACA;
+  }
+
+  .form-status :global(a) {
+    color: var(--royal-blue);
+    font-weight: 650;
+  }
+</style>
+
+<script>
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  document.querySelectorAll<HTMLFormElement>('form[data-contact-form]').forEach((form) => {
+    const to = form.dataset.email ?? '';
+    const status = form.querySelector<HTMLElement>('.form-status');
+    const topicSelect = form.querySelector<HTMLSelectElement>('select[name="topic"]');
+
+    // Allow deep links such as /contact?topic=valtrix-demo
+    const requested = new URLSearchParams(window.location.search).get('topic');
+    if (requested && topicSelect && [...topicSelect.options].some((o) => o.value === requested)) {
+      topicSelect.value = requested;
+    }
+
+    const field = (name: string) =>
+      form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`);
+
+    function setError(el: HTMLInputElement | HTMLTextAreaElement | null, invalid: boolean) {
+      if (!el) return;
+      el.setAttribute('aria-invalid', String(invalid));
+      const errId = el.getAttribute('aria-describedby');
+      const err = errId ? document.getElementById(errId) : null;
+      err?.classList.toggle('visible', invalid);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = field('name');
+      const email = field('email');
+      const message = field('message');
+
+      const nameBad = !name?.value.trim();
+      const emailBad = !EMAIL_RE.test(email?.value.trim() ?? '');
+      const msgBad = (message?.value.trim().length ?? 0) < 10;
+
+      setError(name, nameBad);
+      setError(email, emailBad);
+      setError(message, msgBad);
+
+      if (!status) return;
+
+      if (nameBad || emailBad || msgBad) {
+        status.hidden = false;
+        status.classList.add('is-error');
+        status.textContent = 'Please correct the highlighted fields.';
+        (nameBad ? name : emailBad ? email : message)?.focus();
+        return;
+      }
+
+      const topicLabel = topicSelect?.selectedOptions[0]?.text ?? 'Website enquiry';
+      const org = field('organization')?.value.trim();
+      const body = [
+        message!.value.trim(),
+        '',
+        '—',
+        `Name: ${name!.value.trim()}`,
+        `Email: ${email!.value.trim()}`,
+        org ? `Company: ${org}` : '',
+        `Topic: ${topicLabel}`,
+      ].filter(Boolean).join('\n');
+
+      const href = `mailto:${to}?subject=${encodeURIComponent(`[Website] ${topicLabel}`)}&body=${encodeURIComponent(body)}`;
+
+      status.hidden = false;
+      status.classList.remove('is-error');
+      status.innerHTML = '';
+      const p = document.createElement('p');
+      p.textContent = 'Your email app should now open with your message ready. It has not been sent yet — please review it and press send. ';
+      const a = document.createElement('a');
+      a.href = href;
+      a.textContent = 'Open it again';
+      p.append(a, document.createTextNode(` or email ${to} directly.`));
+      status.append(p);
+
+      window.location.href = href;
+    });
+  });
+</script>

@@ -1,60 +1,65 @@
 ---
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { COMPANY, CONTACT_EMAIL } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
-  canonicalUrl?: string;
   ogType?: string;
+  /** Path or absolute URL of a 1200×630 share image. */
   ogImage?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
+  /** Extra JSON-LD nodes for this page (merged into the @graph). */
+  jsonLd?: Record<string, unknown>[];
+  themeColor?: string;
 }
 
 const {
   title,
   description,
-  canonicalUrl = Astro.url.href,
   ogType = 'website',
-  ogImage = '/og-image.svg',
-  noindex = false
+  ogImage = '/og-image.png',
+  ogImageAlt = `${COMPANY.name} — ${COMPANY.tagline}`,
+  noindex = false,
+  jsonLd = [],
+  themeColor = '#061B36',
 } = Astro.props;
 
-const siteUrl = 'https://veriqon-technologies.onrender.com';
-const fullTitle = `${title} | VERIQON TECHNOLOGIES`;
+const site = Astro.site ?? new URL('https://veriqontechnologies.in');
+const siteUrl = site.href.replace(/\/$/, '');
+const canonicalUrl = new URL(Astro.url.pathname, site).href;
+const ogImageUrl = new URL(ogImage, site).href;
+const fullTitle = title.includes(COMPANY.name) ? title : `${title} | ${COMPANY.name}`;
 
-// Structured Data JSON-LD Schema
-const schemaData = {
-  "@context": "https://schema.org",
-  "@graph": [
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      "name": "VERIQON TECHNOLOGIES",
-      "alternateName": "Veriqon Technologies Inc.",
-      "url": siteUrl,
-      "logo": `${siteUrl}/brand/veriqon-technologies/veriqon-emblem.svg`,
-      "slogan": "Engineering Trust Through Intelligence",
-      "description": "Enterprise technology organisation delivering intelligent quality engineering, testing automation, and enterprise software systems."
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: COMPANY.name,
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/brand/veriqon-technologies/veriqon-emblem.svg`,
+      slogan: COMPANY.tagline,
+      description: COMPANY.description,
+      email: CONTACT_EMAIL,
+      brand: [
+        { '@type': 'Brand', name: 'Valtrix' },
+        { '@type': 'Brand', name: 'FitDecoded' },
+      ],
     },
     {
-      "@type": "SoftwareApplication",
-      "@id": `${siteUrl}/#software`,
-      "name": "VERIQON ONE",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Cloud / Web / On-Premise",
-      "publisher": { "@id": `${siteUrl}/#organization` },
-      "description": "Comprehensive Enterprise Quality Engineering Platform unifying requirements, test management, automation, ETL data validation, performance, and security testing."
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: COMPANY.name,
+      publisher: { '@id': `${siteUrl}/#organization` },
     },
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      "url": siteUrl,
-      "name": "VERIQON TECHNOLOGIES",
-      "publisher": { "@id": `${siteUrl}/#organization` }
-    }
-  ]
+    ...jsonLd,
+  ],
 };
 ---
 
@@ -63,46 +68,49 @@ const schemaData = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    
-    <!-- Primary SEO Meta Tags -->
     <title>{fullTitle}</title>
-    <meta name="title" content={fullTitle} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-    
-    <!-- Open Graph / Facebook -->
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content={themeColor} />
+    <meta name="color-scheme" content="light" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={COMPANY.name} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:site_name" content="VERIQON TECHNOLOGIES" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:locale" content="en_IN" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalUrl} />
-    <meta property="twitter:title" content={fullTitle} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={ogImage} />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <!-- Color Scheme & Theme Color -->
-    <meta name="theme-color" content="#061B36" />
-    <meta name="color-scheme" content="light" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
 
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Preload Fonts & Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <Navbar />
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer />

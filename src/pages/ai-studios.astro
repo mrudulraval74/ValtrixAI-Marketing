@@ -2,114 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CtaSection from '../components/CtaSection.astro';
+import { studios as studiosList } from '../data/valtrix';
 
-const studiosList = [
-  {
-    id: "ai-studio",
-    title: "AI Studio",
-    tagline: "Autonomous Discovery to Test Synthesis",
-    desc: "Transforms complex enterprise requirement specifications, user stories, and OpenAPI schemas into full-stack executable test suites with deep edge-case reasoning.",
-    capabilities: [
-      "Natural language requirements ingestion & gap analysis",
-      "Dynamic test topology generation",
-      "Synthetic test fixture synthesis",
-      "Traceability matrix calculation"
-    ],
-    value: "Reduces sprint test design cycles by up to 75% while capturing boundary defects before code deployment.",
-    href: "/studios/ai-studio",
-    badge: "REASONING ENGINE"
-  },
-  {
-    id: "automation",
-    title: "Automation Studio",
-    tagline: "Self-Healing Test Execution Engine",
-    desc: "Eliminates test suite flakiness through autonomous DOM-change compensation, dynamic selector recovery, and parallel distributed browser orchestration.",
-    capabilities: [
-      "Dynamic visual locator graph matching",
-      "Zero-maintenance selector self-healing",
-      "Cross-browser headless virtual grid",
-      "Step-level visual diff regression"
-    ],
-    value: "Eliminates up to 90% of routine test maintenance overhead caused by rapid frontend UI updates.",
-    href: "/studios/automation",
-    badge: "EXECUTION ENGINE"
-  },
-  {
-    id: "api-testing",
-    title: "API Testing Studio",
-    tagline: "Contract Verification & Payload Fuzzing",
-    desc: "Comprehensive REST, GraphQL, and gRPC contract verification, automated schema drift detection, and stateful multi-step microservice scenario execution.",
-    capabilities: [
-      "Automated OpenAPI & AsyncAPI contract auditing",
-      "Stateful chained request validation",
-      "Intelligent payload boundary fuzzing",
-      "Microservice dependency simulation"
-    ],
-    value: "Prevents breaking API schema changes and silent downstream regression in distributed microservice topologies.",
-    href: "/studios/api-testing",
-    badge: "INTEGRATION ENGINE"
-  },
-  {
-    id: "etl-testing",
-    title: "ETL / Data Testing Studio",
-    tagline: "Data Warehouse & Pipeline Integrity",
-    desc: "Continuous schema reconciliation, row-level vector hashing, and high-throughput data warehouse verification across source-to-target runs.",
-    capabilities: [
-      "Multi-million row parallel vector hashing",
-      "Source-to-target transform validation",
-      "Nullness, range, and duplicate integrity audits",
-      "Snowflake, BigQuery, Databricks, & SQL connectors"
-    ],
-    value: "Ensures reporting, compliance, and machine learning models run on certified, mathematically validated data.",
-    href: "/studios/etl-testing",
-    badge: "DATA INTEGRITY"
-  },
-  {
-    id: "performance-testing",
-    title: "Performance Studio",
-    tagline: "Predictive Bottleneck & Load Analysis",
-    desc: "Synthetic user generation, bottleneck forecasting, and latency breakdown across multi-tenant services and high-concurrency microservices.",
-    capabilities: [
-      "Distributed traffic generation at scale",
-      "Latency percentiles breakdown (p50, p95, p99)",
-      "Database connection pool exhaustion detection",
-      "Degradation curve regression analysis"
-    ],
-    value: "Validates system resilience under peak real-world traffic spikes before production incidents occur.",
-    href: "/studios/performance-testing",
-    badge: "RESILIENCE ENGINE"
-  },
-  {
-    id: "security-testing",
-    title: "Security Studio",
-    tagline: "Continuous DAST & Multi-Tenant Audit",
-    desc: "Automated Dynamic Application Security Testing (DAST), tenant isolation verification, and Row-Level Security (RLS) policy compliance.",
-    capabilities: [
-      "Continuous OWASP Top 10 penetration probing",
-      "Multi-tenant isolation & RLS boundary auditing",
-      "Authentication token leak & replay detection",
-      "Cryptographic configuration checks"
-    ],
-    value: "Detects authorization flaws and tenant leakage early in CI/CD without expensive external audit delays.",
-    href: "/studios/security-testing",
-    badge: "ZERO-TRUST AUDIT"
-  },
-  {
-    id: "manual-testing",
-    title: "Manual Testing Studio",
-    tagline: "AI-Assisted Exploratory QA",
-    desc: "Intelligent test session recording, automated defect draft synthesis, and step-by-step reproduction capture for QA engineers.",
-    capabilities: [
-      "Browser & mobile session step recording",
-      "One-click reproduction step generation",
-      "Network payload and console snapshot capture",
-      "Direct bi-directional sync with Jira defect tracking"
-    ],
-    value: "Transforms manual exploratory testing into auditable, reproducible defect assets in seconds.",
-    href: "/studios/manual-testing",
-    badge: "EXPLORATORY QA"
-  }
-];
 ---
 
 <Layout
@@ -119,7 +13,7 @@ const studiosList = [
   <!-- Hero Section -->
   <section class="studios-hero">
     <div class="container">
-      <Breadcrumbs items={[{ label: 'Specialist Studios' }]} />
+      <Breadcrumbs items={[{ label: 'Products', href: '/products' }, { label: 'Valtrix', href: '/products/valtrix' }, { label: 'Specialist Studios' }]} />
 
       <div class="badge badge-dark">
         <span class="badge-dot"></span> VERIQON ONE SUITE

@@ -1,58 +1,76 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import LegalPage from '../components/LegalPage.astro';
+import { COMPANY, CONTACT_EMAIL, mailto } from '../data/site';
+
+const toc = [
+  { id: 'acceptance', label: 'Using this website' },
+  { id: 'products', label: 'Product information' },
+  { id: 'product-terms', label: 'Product-specific terms' },
+  { id: 'ip', label: 'Intellectual property' },
+  { id: 'acceptable-use', label: 'Acceptable use' },
+  { id: 'links', label: 'Third-party links' },
+  { id: 'disclaimer', label: 'Disclaimer' },
+  { id: 'changes', label: 'Changes' },
+  { id: 'contact', label: 'Contact' },
+];
 ---
 
-<Layout
-  title="Terms of Service | VERIQON TECHNOLOGIES"
-  description="VERIQON TECHNOLOGIES Terms of Service governing website usage, VERIQON ONE software evaluation, and enterprise quality engineering licensing."
+<LegalPage
+  title="Terms of Use"
+  description="Terms governing the use of the VERIQON TECHNOLOGIES website and information about its products, Valtrix and FitDecoded."
+  updated="20 December 2026"
+  toc={toc}
 >
-  <div class="container" style="padding-top: 2.5rem; padding-bottom: 5rem;">
-    <Breadcrumbs items={[{ label: 'Terms of Service' }]} />
+  <h2 id="acceptance">Using this website</h2>
+  <p>
+    These terms apply to your use of this website, operated by <strong>{COMPANY.name}</strong>. By using the website
+    you agree to them. If you do not agree, please do not use the website.
+  </p>
 
-    <header class="section-hero" style="padding-top: 1rem; padding-bottom: 2rem; text-align: left;">
-      <div class="badge">
-        <span class="badge-dot"></span> Legal &amp; Governance
-      </div>
-      <h1 class="heading-xl" style="margin-top: 0.75rem;">Terms of Service</h1>
-      <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">Effective Date: November 2026 &bull; VERIQON TECHNOLOGIES</p>
-    </header>
+  <h2 id="products">Product information</h2>
+  <p>
+    The website describes our products, including Valtrix and FitDecoded, for general information. Product
+    capabilities, availability and release timing may change. Interface images may be illustrative and use sample
+    data. Nothing on this website is an offer or a binding commitment to provide any product or feature.
+  </p>
 
-    <div class="card legal-content" style="max-width: 900px; padding: 2.5rem; display: flex; flex-direction: column; gap: 2rem; line-height: 1.8;">
-      <section>
-        <h2 class="heading-md">1. Acceptance of Terms</h2>
-        <p>
-          By accessing this website, evaluating technical documentation, or initiating proof-of-concept deployments of <strong>VERIQON ONE</strong>, you agree to comply with these terms, our enterprise security policies, and any applicable Master Services Agreements (MSA) executed with <strong>VERIQON TECHNOLOGIES</strong>.
-        </p>
-      </section>
+  <h2 id="product-terms">Product-specific terms</h2>
+  <ul>
+    <li><strong>Valtrix:</strong> use of Valtrix is governed by the agreement between {COMPANY.name} and the customer organisation.</li>
+    <li><strong>FitDecoded:</strong> terms of use for the app will be provided with the app when it is released.</li>
+  </ul>
 
-      <section>
-        <h2 class="heading-md">2. Intellectual Property Rights</h2>
-        <p>
-          All trademarks, corporate marks, logos, technical architectures, and marketing materials displayed on this website are the proprietary property of <strong>VERIQON TECHNOLOGIES</strong>. The <strong>VERIQON ONE</strong> platform, including its 7 specialist quality studios, AI reasoning models, execution runtimes, and synthesizer engines, are protected by intellectual property laws and international treaties.
-        </p>
-      </section>
+  <h2 id="ip">Intellectual property</h2>
+  <p>
+    The website content, the {COMPANY.name}, Valtrix and FitDecoded names and logos, and the related software are owned
+    by {COMPANY.name} or its licensors. You may view and share pages for personal or internal business reference, but
+    you may not copy, modify or redistribute website content for commercial purposes without our permission.
+  </p>
 
-      <section>
-        <h2 class="heading-md">3. Software Evaluation &amp; Product Capabilities</h2>
-        <p>
-          Features and capabilities described on this marketing website reflect current platform architecture. Performance benchmarks, execution speeds, and automated test synthesis throughput depend upon customer environment sizing, network infrastructure, and deployed runtime configurations.
-        </p>
-      </section>
+  <h2 id="acceptable-use">Acceptable use</h2>
+  <p>
+    Do not use the website in a way that is unlawful, that interferes with its operation or security, or that attempts
+    to gain unauthorised access to any system.
+  </p>
 
-      <section>
-        <h2 class="heading-md">4. Enterprise Licensing &amp; Warranties</h2>
-        <p>
-          This website and its preview materials are provided for informational and evaluation purposes. Commercial warranties, enterprise uptime commitments, dedicated service-level agreements (SLAs), and customer support terms are governed exclusively by formal executed enterprise agreements.
-        </p>
-      </section>
+  <h2 id="links">Third-party links</h2>
+  <p>
+    The website may link to third-party sites or services (for example, an app store). We are not responsible for
+    their content or practices.
+  </p>
 
-      <section>
-        <h2 class="heading-md">5. Contact Information</h2>
-        <p>
-          Inquiries regarding enterprise licensing or legal terms should be directed to <a href="mailto:legal@veriqon.com" style="color: var(--royal-blue); text-decoration: underline;">legal@veriqon.com</a>.
-        </p>
-      </section>
-    </div>
-  </div>
-</Layout>
+  <h2 id="disclaimer">Disclaimer</h2>
+  <p>
+    The website is provided "as is". To the extent permitted by law, we make no warranties about its accuracy or
+    availability and are not liable for losses arising from your use of it. Nothing in these terms limits any rights
+    you have that cannot be limited under applicable law.
+  </p>
+
+  <h2 id="changes">Changes</h2>
+  <p>We may update these terms from time to time. The date at the top of the page shows the latest version.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>
+    Questions about these terms can be sent to <a href={mailto('Terms of use question')}>{CONTACT_EMAIL}</a>.
+  </p>
+</LegalPage>

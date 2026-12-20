@@ -1,0 +1,40 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: 'center' | 'left';
+  as?: 'h2' | 'h3';
+}
+
+const { eyebrow, title, lead, align = 'center', as: Tag = 'h2' } = Astro.props;
+---
+
+<header class={`section-head align-${align}`}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <Tag class="heading-lg">{title}</Tag>
+  {lead && <p class="section-lead">{lead}</p>}
+</header>
+
+<style>
+  .section-head {
+    margin-bottom: clamp(32px, 5vw, 56px);
+    max-width: 760px;
+  }
+
+  .align-center {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .section-lead {
+    margin-top: 14px;
+    font-size: clamp(1rem, 1.3vw, 1.12rem);
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  :global(.section-dark) .section-lead {
+    color: var(--text-on-dark-muted);
+  }
+</style>

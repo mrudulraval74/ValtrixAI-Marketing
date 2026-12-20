@@ -21,8 +21,8 @@ const enterprisePillars = [
   },
   {
     title: "Cryptographic Audit Trails",
-    desc: "Every requirement alteration, test design approval, and execution trace is stamped with an immutable cryptographic signature for compliance assurance.",
-    points: ["Tamper-evident audit logging", "SOC 2 Type II compliance controls", "Automated regulatory reporting exports"]
+    desc: "Every requirement alteration, test design approval, and execution trace is stamped with an immutable cryptographic signature for traceability.",
+    points: ["Tamper-evident audit logging", "Role-scoped approval checkpoints", "Automated regulatory reporting exports"]
   },
   {
     title: "Distributed Hybrid Runners",
@@ -31,26 +31,20 @@ const enterprisePillars = [
   },
   {
     title: "Enterprise Onboarding & SLA",
-    desc: "Dedicated enterprise customer success engineers, customized architectural reviews, and guaranteed 99.99% platform uptime SLAs.",
-    points: ["Dedicated enterprise solutions architect", "24/7/365 priority tier-1 engineering support", "Migration assistance from legacy QA frameworks"]
+    desc: "Guided onboarding, architectural reviews and support arrangements agreed with each enterprise customer.",
+    points: ["Dedicated enterprise solutions architect", "Support terms defined in your agreement", "Migration assistance from legacy QA frameworks"]
   }
 ];
 
-const complianceStandards = [
-  { name: "SOC 2 Type II", desc: "Rigorous operational controls for security, availability, and confidential data handling." },
-  { name: "ISO/IEC 27001", desc: "Certified information security management systems governing all platform processes." },
-  { name: "GDPR & CCPA", desc: "Zero persistent PII storage in test fixtures and complete user data sovereignty support." },
-  { name: "HIPAA Compliant", desc: "BAA agreements and isolated healthcare test execution topologies available." }
-];
 ---
 
 <Layout
   title="Enterprise — Architecture, Security & Governance | VERIQON TECHNOLOGIES"
-  description="Explore the enterprise architecture of VERIQON ONE, developed by VERIQON TECHNOLOGIES: multi-tenancy, zero-trust RBAC, private VPC deployment, and SOC 2 governance."
+  description="Explore the enterprise architecture of VERIQON ONE, developed by VERIQON TECHNOLOGIES: multi-tenancy, zero-trust RBAC, private deployment options, and governance controls."
 >
   <section class="enterprise-hero">
     <div class="container">
-      <Breadcrumbs items={[{ label: 'Enterprise' }]} />
+      <Breadcrumbs items={[{ label: 'Products', href: '/products' }, { label: 'Valtrix', href: '/products/valtrix' }, { label: 'Enterprise' }]} />
 
       <div class="badge badge-dark">
         <span class="badge-dot"></span> ENTERPRISE INFRASTRUCTURE &amp; GOVERNANCE
@@ -101,38 +95,6 @@ const complianceStandards = [
     </div>
   </section>
 
-  <!-- Compliance Standards Grid -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="text-center section-header">
-        <div class="eyebrow">
-          <span class="badge-dot"></span> Rigorous Compliance
-        </div>
-        <h2 class="heading-lg">Enterprise Security &amp; Compliance Standards</h2>
-        <p class="subheading">
-          Engineered to satisfy internal risk officers, external auditors, and stringent enterprise security evaluations.
-        </p>
-      </div>
-
-      <div class="grid-4">
-        {complianceStandards.map((std) => (
-          <div class="card text-center">
-            <div class="feature-icon" style="margin-inline: auto;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-            </div>
-            <h3 class="heading-sm" style="color: var(--text-primary);">{std.name}</h3>
-            <p style="color: var(--text-secondary); font-size: 13px; line-height: 1.6; margin-top: 6px;">
-              {std.desc}
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- Live Enterprise Administration & RBAC Showcase (Modeled from Real Platform Screen) -->
   <section class="section">
     <div class="container">
@@ -142,7 +104,7 @@ const complianceStandards = [
         </div>
         <h2 class="heading-lg">22 Pre-Configured Roles &bull; 269 Granular Permissions</h2>
         <p class="subheading">
-          Strict least-privilege role-based access control with SOC 2 Type II compliant tenant isolation and real-time audit logging.
+          Strict least-privilege role-based access control with tenant isolation and real-time audit logging.
         </p>
       </div>
 
