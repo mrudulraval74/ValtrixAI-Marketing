@@ -203,6 +203,31 @@ const others = [
     font-size: 15px;
   }
 
+  .prose :global(.contact-card) {
+    margin: 1rem 0 1.5rem;
+    padding: 20px 22px;
+    border-radius: var(--radius-md);
+    background: var(--ice-blue);
+    border: 1px solid rgba(8, 119, 232, 0.2);
+  }
+  .prose :global(.contact-card p) {
+    margin: 0;
+  }
+  .prose :global(.contact-card-label) {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .prose :global(.contact-card-email) {
+    margin: 4px 0 8px !important;
+    font-size: clamp(18px, 4.5vw, 22px);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .prose :global(.contact-card-note) {
+    font-size: 15px;
+  }
+
   @media (max-width: 900px) {
     .legal-grid {
       grid-template-columns: minmax(0, 1fr);

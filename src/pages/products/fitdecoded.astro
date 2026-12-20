@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import type { IconName } from '../../components/Icon.astro';
-import { COMPANY, PRODUCTS, FITDECODED_PLAY_STORE_URL, CONTACT_EMAIL, mailto } from '../../data/site';
+import { COMPANY, PRODUCTS, FITDECODED_PLAY_STORE_URL, SUPPORT_EMAIL, mailto } from '../../data/site';
 
 const product = PRODUCTS.fitdecoded;
 const site = (Astro.site?.href ?? 'https://veriqontechnologies.in/').replace(/\/$/, '');
@@ -242,7 +242,7 @@ const jsonLd = [
           <div>
             <h2 class="fd-h3">Support</h2>
             <p>
-              Questions about FitDecoded? Email <a href={mailto('FitDecoded support')}>{CONTACT_EMAIL}</a> or use the
+              Questions about FitDecoded? Email <a href={mailto('FitDecoded support', undefined, SUPPORT_EMAIL)}>{SUPPORT_EMAIL}</a> or use the
               <a href="/contact?topic=fitdecoded-support">contact form</a>.
             </p>
           </div>

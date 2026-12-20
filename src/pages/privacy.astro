@@ -1,6 +1,6 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
-import { COMPANY, CONTACT_EMAIL, mailto } from '../data/site';
+import { COMPANY, SUPPORT_EMAIL, mailto } from '../data/site';
 
 const toc = [
   { id: 'who-we-are', label: 'Who we are' },
@@ -88,7 +88,7 @@ const toc = [
 
   <h2 id="contact">Contact</h2>
   <p>
-    For privacy questions or requests, email <a href={mailto('Privacy request')}>{CONTACT_EMAIL}</a> with the subject
+    For privacy questions or requests, email <a href={mailto('Privacy request', undefined, SUPPORT_EMAIL)}>{SUPPORT_EMAIL}</a> with the subject
     "Privacy request", or use our <a href="/contact?topic=privacy">contact form</a>.
   </p>
 </LegalPage>

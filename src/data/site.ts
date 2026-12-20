@@ -20,11 +20,11 @@ export const COMPANY = {
     'VERIQON TECHNOLOGIES is a technology company that builds and owns software products — including Valtrix, an enterprise quality engineering platform, and FitDecoded, an AI-powered fitness and wellness app.',
 } as const;
 
-/**
- * PLACEHOLDER: confirm this mailbox exists on veriqontechnologies.in before going live.
- * All website enquiries are routed here with a topic-specific subject line.
- */
-export const CONTACT_EMAIL = 'contact@veriqontechnologies.in';
+/** General company enquiries. Website enquiries are routed here with a topic-specific subject line. */
+export const CONTACT_EMAIL = 'hello@veriqontechnologies.in';
+
+/** Privacy, data protection and product support requests. */
+export const SUPPORT_EMAIL = 'support@veriqontechnologies.in';
 
 export type ProductId = 'valtrix' | 'fitdecoded';
 
@@ -86,9 +86,9 @@ export const NAV = [
 ] as const;
 
 /** Builds a mailto: link with a subject line, used for topic routing. */
-export function mailto(subject: string, body?: string): string {
+export function mailto(subject: string, body?: string, to: string = CONTACT_EMAIL): string {
   const params = new URLSearchParams({ subject });
   if (body) params.set('body', body);
   // URLSearchParams encodes spaces as "+", which mail clients show literally.
-  return `mailto:${CONTACT_EMAIL}?${params.toString().replace(/\+/g, '%20')}`;
+  return `mailto:${to}?${params.toString().replace(/\+/g, '%20')}`;
 }
