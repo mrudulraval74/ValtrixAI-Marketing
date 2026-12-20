@@ -61,7 +61,7 @@ function isActive(href: string): boolean {
     </nav>
 
     <div class="nav-actions">
-      <a href="/contact" class="btn btn-cyan btn-sm nav-cta">Contact Us</a>
+      <a href="/contact" class="btn btn-primary btn-sm nav-cta">Contact us</a>
       <button class="mobile-toggle" id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
         <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
         <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
@@ -95,7 +95,7 @@ function isActive(href: string): boolean {
     <li><a href="/about" class:list={['m-link', { active: isActive('/about') }]}>About Us</a></li>
     <li><a href="/contact" class:list={['m-link', { active: isActive('/contact') }]}>Contact</a></li>
   </ul>
-  <a href="/contact" class="btn btn-cyan m-cta">Contact Us</a>
+  <a href="/contact" class="btn btn-primary m-cta">Contact us</a>
 </nav>
 
 <style>
@@ -103,15 +103,15 @@ function isActive(href: string): boolean {
     position: fixed;
     inset: 0 0 auto 0;
     z-index: 1100;
-    background: rgba(6, 27, 54, 0.96);
-    backdrop-filter: saturate(140%) blur(10px);
-    -webkit-backdrop-filter: saturate(140%) blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    transition: box-shadow 0.25s ease;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
   }
 
   .nav.is-scrolled {
-    box-shadow: 0 8px 30px rgba(6, 27, 54, 0.3);
+    border-bottom-color: var(--border-light);
   }
 
   .nav-inner {
@@ -136,7 +136,7 @@ function isActive(href: string): boolean {
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     list-style: none;
   }
 
@@ -151,19 +151,19 @@ function isActive(href: string): boolean {
     align-items: center;
     min-height: 40px;
     padding: 8px 14px;
-    border-radius: 8px;
-    color: #C7D0DA;
-    font-size: 14.5px;
-    font-weight: 600;
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
   }
 
-  .nav-link:hover,
-  .nav-link.active {
-    color: #FFFFFF;
+  .nav-link:hover {
+    color: var(--brand-navy);
   }
 
   .nav-link.active {
-    background: rgba(255, 255, 255, 0.07);
+    color: var(--brand-navy);
+    background: var(--bg-subtle);
   }
 
   .has-dropdown .nav-link {
@@ -178,7 +178,7 @@ function isActive(href: string): boolean {
     border: 0;
     border-radius: 6px;
     background: transparent;
-    color: #C7D0DA;
+    color: var(--text-muted);
     cursor: pointer;
   }
 
@@ -195,16 +195,16 @@ function isActive(href: string): boolean {
     position: absolute;
     top: calc(100% + 10px);
     left: 50%;
-    width: 380px;
-    padding: 12px;
+    width: 360px;
+    padding: 8px;
     border-radius: var(--radius-md);
     background: #FFFFFF;
     border: 1px solid var(--border-light);
-    box-shadow: 0 24px 60px rgba(6, 27, 54, 0.22);
+    box-shadow: 0 24px 48px -16px rgba(6, 27, 54, 0.2);
     opacity: 0;
     visibility: hidden;
-    transform: translate(-50%, 6px);
-    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    transform: translate(-50%, 4px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
   }
 
   .dropdown-menu::before {
@@ -228,51 +228,48 @@ function isActive(href: string): boolean {
   }
 
   .dropdown-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 12.5px;
     color: var(--text-muted);
-    padding: 6px 10px 10px;
+    padding: 8px 12px 6px;
   }
 
   .dropdown-menu ul {
     list-style: none;
     display: grid;
-    gap: 4px;
+    gap: 2px;
   }
 
   .dropdown-item {
     display: flex;
-    gap: 12px;
-    align-items: flex-start;
+    gap: 14px;
+    align-items: center;
     padding: 12px;
-    border-radius: 10px;
+    border-radius: 12px;
   }
 
   .dropdown-item:hover,
   .dropdown-item:focus-visible {
-    background: var(--ice-blue);
+    background: var(--bg-subtle);
   }
 
   .dd-swatch {
     flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
   }
 
   .dd-valtrix .dd-swatch {
-    background: linear-gradient(135deg, #0A2547, #0877E8 70%, #08C5E8);
+    background: #0A2547 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308C5E8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11l3 3 8-8'/%3E%3Cpath d='M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/%3E%3C/svg%3E") center / 18px no-repeat;
   }
 
   .dd-fitdecoded .dd-swatch {
-    background: radial-gradient(circle at 30% 30%, #B8F34A, #3DDC97 60%, #14201B 100%);
+    background: #C4F14B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1A14' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8' stroke-opacity='0.2'/%3E%3Cpath d='M12 4a8 8 0 1 1-7.4 5'/%3E%3C/svg%3E") center / 18px no-repeat;
   }
 
   .dd-title {
     display: block;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--brand-navy);
     font-size: 15px;
   }
@@ -280,17 +277,17 @@ function isActive(href: string): boolean {
   .dd-desc {
     display: block;
     font-size: 13px;
-    color: var(--text-secondary);
-    margin-top: 2px;
+    color: var(--text-muted);
+    margin-top: 1px;
   }
 
   .dropdown-all {
     display: block;
-    margin-top: 8px;
-    padding: 10px 12px 6px;
+    margin-top: 6px;
+    padding: 10px 12px 8px;
     border-top: 1px solid var(--border-light);
-    font-size: 13.5px;
-    font-weight: 650;
+    font-size: 14px;
+    font-weight: 500;
     color: var(--royal-blue);
   }
 
@@ -305,10 +302,10 @@ function isActive(href: string): boolean {
     display: none;
     width: 44px;
     height: 44px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #FFFFFF;
+    border-radius: 12px;
+    background: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--brand-navy);
     cursor: pointer;
     place-items: center;
   }
@@ -338,7 +335,7 @@ function isActive(href: string): boolean {
       display: block;
       position: fixed;
       inset: var(--nav-h) 0 0 0;
-      background: rgba(6, 27, 54, 0.6);
+      background: rgba(6, 27, 54, 0.3);
       z-index: 1098;
     }
 
@@ -348,15 +345,15 @@ function isActive(href: string): boolean {
       position: fixed;
       top: var(--nav-h);
       right: 0;
-      width: min(400px, 100vw);
+      width: min(420px, 100vw);
       height: calc(100dvh - var(--nav-h));
-      padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
-      background: #0A2547;
-      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px 20px calc(24px + env(safe-area-inset-bottom));
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
       overflow-y: auto;
       overscroll-behavior: contain;
       z-index: 1099;
-      animation: drawerIn 0.25s var(--ease);
+      animation: drawerIn 0.22s var(--ease);
     }
   }
 
@@ -367,38 +364,36 @@ function isActive(href: string): boolean {
   }
 
   @keyframes drawerIn {
-    from { transform: translateX(24px); opacity: 0; }
+    from { transform: translateY(-8px); opacity: 0; }
     to { transform: none; opacity: 1; }
   }
 
   .m-list {
     list-style: none;
     display: grid;
-    gap: 2px;
+  }
+
+  .m-list > li {
+    border-bottom: 1px solid var(--border-light);
   }
 
   .m-link {
     display: flex;
     align-items: center;
-    min-height: 52px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    color: #E8EEF5;
-    font-size: 17px;
-    font-weight: 650;
+    min-height: 56px;
+    padding: 12px 4px;
+    color: var(--brand-navy);
+    font-size: 18px;
+    font-weight: 500;
   }
 
-  .m-link:hover,
   .m-link.active {
-    background: rgba(255, 255, 255, 0.07);
-    color: #FFFFFF;
+    color: var(--royal-blue);
   }
 
   .m-sub {
     list-style: none;
-    margin: 4px 0 8px 14px;
-    padding-left: 12px;
-    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    margin: -4px 0 12px;
     display: grid;
     gap: 2px;
   }
@@ -409,23 +404,21 @@ function isActive(href: string): boolean {
     align-items: center;
     min-height: 56px;
     padding: 10px 12px;
-    border-radius: 10px;
-    color: #FFFFFF;
-  }
-
-  .m-sublink:hover {
-    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    color: var(--brand-navy);
   }
 
   .m-sublink strong {
     display: block;
     font-size: 15.5px;
+    font-weight: 600;
   }
 
   .m-sublink small {
     display: block;
-    font-size: 12.5px;
-    color: var(--text-on-dark-muted);
+    font-size: 13px;
+    color: var(--text-muted);
   }
 
   .m-dot {
@@ -436,10 +429,10 @@ function isActive(href: string): boolean {
   }
 
   .dot-valtrix { background: var(--cyan); }
-  .dot-fit { background: var(--fit-lime); }
+  .dot-fit { background: var(--fit-lime); box-shadow: inset 0 0 0 1px rgba(14, 26, 20, 0.2); }
 
   .m-cta {
-    margin-top: auto;
+    margin-top: 24px;
     width: 100%;
   }
 </style>

@@ -8,19 +8,19 @@ import { COMPANY, PRODUCTS } from '../data/site';
 import type { IconName } from '../components/Icon.astro';
 
 const capabilities: { icon: IconName; title: string; desc: string }[] = [
-  { icon: 'spark', title: 'Applied AI', desc: 'Using AI where it measurably helps people — to reason over requirements, generate tests, or turn personal data into useful guidance.' },
+  { icon: 'spark', title: 'Applied AI', desc: 'AI where it measurably helps — reasoning over requirements, generating tests, or turning personal data into useful guidance.' },
   { icon: 'check', title: 'Quality engineering', desc: 'Test design, automation, API, data, performance and security testing — the discipline behind Valtrix.' },
-  { icon: 'layers', title: 'Enterprise platforms', desc: 'Multi-studio software built for teams, with access control, review gates and traceability designed in.' },
+  { icon: 'layers', title: 'Enterprise platforms', desc: 'Software built for teams, with access control, review gates and traceability designed in.' },
   { icon: 'phone', title: 'Mobile applications', desc: 'Consumer apps designed mobile-first, starting with FitDecoded on Android.' },
   { icon: 'database', title: 'Data & insights', desc: 'Turning raw data — from test runs or daily activity — into clear, actionable information.' },
   { icon: 'lock', title: 'Security-minded engineering', desc: 'Privacy and security treated as design requirements from the first line of code.' },
 ];
 
-const principles: { icon: IconName; title: string; desc: string }[] = [
-  { icon: 'shield', title: 'Quality is built in', desc: 'We believe quality should be engineered from the beginning, not inspected at the end. Our own products are held to that standard.' },
-  { icon: 'compass', title: 'AI with a purpose', desc: 'We apply AI to specific, well-understood problems and keep people in control of the decisions that matter.' },
-  { icon: 'users', title: 'Designed for real users', desc: 'Whether the user is a QA lead or someone starting a fitness routine, we design around how they actually work and live.' },
-  { icon: 'target', title: 'Focused products', desc: 'Each product has its own team focus, identity and roadmap — backed by shared engineering standards.' },
+const principles = [
+  { title: 'Quality is built in', desc: 'Quality should be engineered from the beginning, not inspected at the end. Our own products are held to that standard.' },
+  { title: 'AI with a purpose', desc: 'We apply AI to specific, well-understood problems and keep people in control of the decisions that matter.' },
+  { title: 'Designed for real users', desc: 'Whether the user is a QA lead or someone starting a fitness routine, we design around how they actually work and live.' },
+  { title: 'Focused products', desc: 'Each product has its own focus, identity and roadmap — backed by shared engineering standards.' },
 ];
 ---
 
@@ -29,85 +29,26 @@ const principles: { icon: IconName; title: string; desc: string }[] = [
   description="VERIQON TECHNOLOGIES is a technology company that builds and owns intelligent software products: Valtrix, an enterprise quality engineering platform, and FitDecoded, an AI-powered fitness and wellness app."
 >
   <!-- Hero -->
-  <section class="home-hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">{COMPANY.name}</p>
-        <h1 class="hero-title">
-          Engineering trust<br />
-          <span class="gradient-text-light">through intelligence.</span>
-        </h1>
-        <p class="hero-lead">
-          We are a technology company that designs, builds and owns software products — from an enterprise
-          quality engineering platform to an AI-powered fitness app. Different audiences, one standard of engineering.
-        </p>
-        <div class="btn-row hero-actions">
-          <a href="/products" class="btn btn-cyan">
-            Explore our products
-            <Icon name="arrow" size={18} />
-          </a>
-          <a href="/contact" class="btn btn-dark">Contact us</a>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <h1 class="display hero-title">Engineering trust through intelligence.</h1>
+        <div class="hero-side">
+          <p class="lead">
+            {COMPANY.name} builds and owns software products — from an enterprise quality engineering platform to
+            an AI-powered fitness app. Different audiences, one standard of engineering.
+          </p>
+          <div class="btn-row">
+            <a href="/products" class="btn btn-primary">Explore our products <Icon name="arrow" size={16} /></a>
+            <a href="/about" class="btn btn-secondary">About the company</a>
+          </div>
         </div>
       </div>
 
-      <div class="hero-visual" aria-label="Our products">
-        <a href={PRODUCTS.valtrix.href} class="hv-card hv-valtrix">
-          <span class="hv-tag">Enterprise platform</span>
-          <span class="hv-name">Valtrix</span>
-          <span class="hv-desc">{PRODUCTS.valtrix.category}</span>
-          <span class="hv-bars" aria-hidden="true">
-            <span style="--w: 86%"></span><span style="--w: 64%"></span><span style="--w: 92%"></span><span style="--w: 48%"></span>
-          </span>
-        </a>
-        <a href={PRODUCTS.fitdecoded.href} class="hv-card hv-fit">
-          <span class="hv-tag">Mobile app</span>
-          <span class="hv-name">FitDecoded</span>
-          <span class="hv-desc">{PRODUCTS.fitdecoded.category}</span>
-          <svg class="hv-rings" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-            <circle cx="40" cy="40" r="32" stroke="rgba(184,243,74,0.2)" stroke-width="7" />
-            <circle cx="40" cy="40" r="32" stroke="#B8F34A" stroke-width="7" stroke-linecap="round" stroke-dasharray="150 201" transform="rotate(-90 40 40)" />
-            <circle cx="40" cy="40" r="20" stroke="rgba(61,220,151,0.2)" stroke-width="6" />
-            <circle cx="40" cy="40" r="20" stroke="#3DDC97" stroke-width="6" stroke-linecap="round" stroke-dasharray="85 126" transform="rotate(-90 40 40)" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Vision intro -->
-  <section class="section intro">
-    <div class="container split">
-      <div>
-        <p class="eyebrow">Our technology vision</p>
-        <h2 class="heading-lg">Software people can rely on — at work and in everyday life.</h2>
-      </div>
-      <div class="stack-md">
-        <p class="lead">
-          Trust is earned by software that behaves predictably, respects its users and keeps getting better.
-          That is the idea behind everything we build.
-        </p>
-        <p class="card-text">
-          {COMPANY.name} develops its products in-house. Valtrix helps engineering organisations verify the
-          software they ship. FitDecoded helps individuals make sense of their own fitness. Each product is
-          independent, with its own identity, while sharing the company's engineering principles and its commitment
-          to responsible use of AI.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Products -->
-  <section class="section section-alt" id="products">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Our products"
-        title="Two products. Two very different problems."
-        lead="Each product is built for its own audience and carries its own identity — under one parent company."
-      />
-      <div class="grid-2 products-grid">
+      <div class="hero-products" id="products">
         <ProductCard
           product={PRODUCTS.valtrix}
-          points={['Seven specialist testing studios', 'AI-assisted test design & self-healing automation', 'Governance, access control & traceability']}
+          points={['Seven specialist testing studios', 'AI-assisted test design and self-healing automation', 'Governance, access control and traceability']}
         />
         <ProductCard
           product={PRODUCTS.fitdecoded}
@@ -117,18 +58,36 @@ const principles: { icon: IconName; title: string; desc: string }[] = [
     </div>
   </section>
 
+  <!-- Vision -->
+  <section class="section section-rule">
+    <div class="container split vision">
+      <p class="eyebrow">Our technology vision</p>
+      <div>
+        <p class="vision-statement">
+          Software people can rely on — at work and in everyday life. Trust is earned by software that behaves
+          predictably, respects its users and keeps getting better.
+        </p>
+        <p class="card-text vision-body">
+          We develop our products in-house. Valtrix helps engineering organisations verify the software they ship.
+          FitDecoded helps individuals make sense of their own fitness. Each product is independent, with its own
+          identity, while sharing the company's engineering principles and its commitment to responsible AI.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- Capabilities -->
-  <section class="section">
+  <section class="section section-alt">
     <div class="container">
       <SectionHeader
         eyebrow="Capabilities"
         title="Areas of expertise"
-        lead="The disciplines we bring to every product we build."
+        lead="The disciplines we bring to every product we build — from enterprise platforms to consumer apps."
       />
-      <div class="grid-3">
+      <div class="cap-grid">
         {capabilities.map((c) => (
-          <div class="card">
-            <div class="icon-tile"><Icon name={c.icon} /></div>
+          <div class="cap">
+            <span class="cap-icon"><Icon name={c.icon} size={20} /></span>
             <h3 class="card-title">{c.title}</h3>
             <p class="card-text">{c.desc}</p>
           </div>
@@ -137,50 +96,49 @@ const principles: { icon: IconName; title: string; desc: string }[] = [
     </div>
   </section>
 
-  <!-- Why VERIQON -->
-  <section class="section section-dark why">
+  <!-- Principles -->
+  <section class="section">
     <div class="container">
       <SectionHeader
         eyebrow={`Why ${COMPANY.name}`}
         title="How we build"
         lead="A small set of principles that guide every product decision."
       />
-      <div class="grid-4">
-        {principles.map((p) => (
-          <div class="why-item">
-            <div class="why-icon"><Icon name={p.icon} /></div>
-            <h3 class="why-title">{p.title}</h3>
-            <p class="why-text">{p.desc}</p>
-          </div>
+      <ol class="principles">
+        {principles.map((p, i) => (
+          <li>
+            <span class="p-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="card-title">{p.title}</h3>
+            <p class="card-text">{p.desc}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
   <!-- Mission & vision -->
-  <section class="section">
-    <div class="container grid-2 mv-grid">
-      <article class="mv-card">
+  <section class="section section-rule">
+    <div class="container mv">
+      <div>
         <p class="eyebrow">Mission</p>
         <h2 class="heading-md">Build intelligent software that earns trust.</h2>
         <p class="card-text">
-          To design and deliver products that apply intelligence responsibly — helping teams ship reliable software
-          and helping people understand and improve their wellbeing.
+          To design and deliver products that apply intelligence responsibly — helping teams ship reliable software and
+          helping people understand and improve their wellbeing.
         </p>
-      </article>
-      <article class="mv-card">
+      </div>
+      <div>
         <p class="eyebrow">Vision</p>
         <h2 class="heading-md">A portfolio of products defined by reliability.</h2>
         <p class="card-text">
-          To grow a family of focused products, each excellent in its own domain, all recognised for the same
-          thing: software that works as promised.
+          To grow a family of focused products, each excellent in its own domain, all recognised for the same thing:
+          software that works as promised.
         </p>
-      </article>
+      </div>
     </div>
   </section>
 
   <CtaSection
-    eyebrow="Get in touch"
     title="Let's talk about what you're building."
     subtitle="Whether you're evaluating Valtrix, following FitDecoded, or exploring a partnership, we'd like to hear from you."
     primaryCtaText="Contact us"
@@ -191,206 +149,152 @@ const principles: { icon: IconName; title: string; desc: string }[] = [
 </Layout>
 
 <style>
-  .home-hero {
-    position: relative;
-    overflow: hidden;
-    color: #FFFFFF;
-    padding: clamp(56px, 8vw, 112px) 0 clamp(64px, 9vw, 120px);
-    background:
-      radial-gradient(900px 500px at 85% 0%, rgba(8, 119, 232, 0.32), transparent 60%),
-      radial-gradient(700px 400px at 0% 100%, rgba(8, 197, 232, 0.12), transparent 60%),
-      linear-gradient(180deg, #061B36 0%, #0A2547 100%);
+  .hero {
+    padding: clamp(48px, 7vw, 104px) 0 clamp(64px, 8vw, 112px);
   }
 
-  .home-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%);
-    -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-grid {
+  .hero-top {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(40px, 6vw, 80px);
-    align-items: center;
-  }
-
-  .hero-copy .eyebrow {
-    color: var(--cyan);
-    letter-spacing: 0.22em;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 32px clamp(40px, 6vw, 88px);
+    align-items: end;
   }
 
   .hero-title {
-    font-size: clamp(2.5rem, 6vw, 4.6rem);
-    font-weight: 800;
-    line-height: 1.04;
-    letter-spacing: -0.04em;
-    color: #FFFFFF;
+    max-width: 11ch;
     animation: rise 0.7s var(--ease) both;
   }
 
-  .hero-lead {
-    margin-top: 24px;
-    max-width: 580px;
-    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-    line-height: 1.7;
-    color: var(--text-on-dark-muted);
+  .hero-side {
+    display: grid;
+    gap: 28px;
+    padding-bottom: 8px;
     animation: rise 0.7s 0.08s var(--ease) both;
   }
 
-  .hero-actions {
-    margin-top: 36px;
-    animation: rise 0.7s 0.16s var(--ease) both;
-  }
-
-  .hero-visual {
+  .hero-products {
+    margin-top: clamp(48px, 6vw, 80px);
     display: grid;
-    gap: 18px;
-    animation: rise 0.8s 0.2s var(--ease) both;
-  }
-
-  .hv-card {
-    position: relative;
-    display: grid;
-    gap: 4px;
-    padding: 26px 28px;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
-  }
-
-  .hv-card:hover {
-    transform: translateY(-3px);
-  }
-
-  .hv-valtrix {
-    background: linear-gradient(150deg, rgba(10, 37, 71, 0.95), rgba(6, 27, 54, 0.95));
-    border: 1px solid rgba(8, 197, 232, 0.28);
-  }
-
-  .hv-valtrix:hover { border-color: rgba(8, 197, 232, 0.6); }
-
-  .hv-fit {
-    background: linear-gradient(150deg, #14201B, #0C1411);
-    border: 1px solid rgba(184, 243, 74, 0.22);
-    margin-left: clamp(0px, 4vw, 48px);
-  }
-
-  .hv-fit:hover { border-color: rgba(184, 243, 74, 0.55); }
-
-  .hv-tag {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .hv-valtrix .hv-tag { color: var(--cyan); }
-  .hv-fit .hv-tag { color: var(--fit-lime); }
-
-  .hv-name {
-    font-size: 26px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: #FFFFFF;
-  }
-
-  .hv-desc {
-    font-size: 14px;
-    color: var(--text-on-dark-muted);
-    max-width: 70%;
-  }
-
-  .hv-bars {
-    display: grid;
-    gap: 7px;
-    margin-top: 16px;
-  }
-
-  .hv-bars span {
-    height: 6px;
-    width: var(--w);
-    border-radius: 6px;
-    background: linear-gradient(90deg, #0877E8, #08C5E8);
-    opacity: 0.85;
-  }
-
-  .hv-bars span:nth-child(2n) {
-    opacity: 0.45;
-  }
-
-  .hv-rings {
-    position: absolute;
-    right: 22px;
-    top: 50%;
-    width: 76px;
-    transform: translateY(-50%);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 24px);
+    animation: rise 0.8s 0.16s var(--ease) both;
   }
 
   @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: none; }
   }
 
-  @media (max-width: 900px) {
-    .hero-grid {
+  .vision {
+    grid-template-columns: minmax(0, 0.45fr) minmax(0, 1.55fr);
+  }
+
+  .vision-statement {
+    font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    color: var(--brand-navy);
+    max-width: 30ch;
+  }
+
+  .vision-body {
+    margin-top: 24px;
+    max-width: 62ch;
+  }
+
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--border-light);
+  }
+
+  .cap {
+    padding: 32px 32px 36px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .cap:not(:nth-child(3n + 1)) {
+    padding-left: 32px;
+    border-left: 1px solid var(--border-light);
+  }
+
+  .cap-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    color: var(--royal-blue);
+    margin-bottom: 20px;
+  }
+
+  .principles {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 40px);
+  }
+
+  .principles li {
+    padding-top: 20px;
+    border-top: 2px solid var(--brand-navy);
+  }
+
+  .p-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+
+  .mv {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(40px, 6vw, 96px);
+  }
+
+  .mv .heading-md {
+    margin-bottom: 14px;
+    max-width: 22ch;
+  }
+
+  @media (max-width: 960px) {
+    .hero-top,
+    .hero-products,
+    .vision {
       grid-template-columns: 1fr;
     }
-    .hv-fit {
-      margin-left: 0;
+    .principles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cap-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cap,
+    .cap:not(:nth-child(3n + 1)) {
+      padding: 28px 24px 32px 0;
+      border-left: 0;
+    }
+    .cap:nth-child(2n) {
+      padding-left: 24px;
+      border-left: 1px solid var(--border-light);
     }
   }
 
-  .products-grid {
-    align-items: stretch;
-  }
-
-  .why .why-item {
-    padding: 28px 24px;
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .why-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    color: var(--cyan);
-    background: rgba(8, 197, 232, 0.1);
-    border: 1px solid rgba(8, 197, 232, 0.25);
-    margin-bottom: 18px;
-  }
-
-  .why-title {
-    font-size: 1.05rem;
-    color: #FFFFFF;
-    margin-bottom: 8px;
-  }
-
-  .why-text {
-    font-size: 14.5px;
-    line-height: 1.7;
-    color: var(--text-on-dark-muted);
-  }
-
-  .mv-card {
-    padding: clamp(28px, 4vw, 44px);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-light);
-    background: linear-gradient(180deg, var(--ice-blue), #FFFFFF 70%);
-  }
-
-  .mv-card h2 {
-    margin-bottom: 12px;
+  @media (max-width: 640px) {
+    .principles,
+    .cap-grid,
+    .mv {
+      grid-template-columns: 1fr;
+    }
+    .cap,
+    .cap:nth-child(2n) {
+      padding: 28px 0;
+      border-left: 0;
+    }
   }
 </style>

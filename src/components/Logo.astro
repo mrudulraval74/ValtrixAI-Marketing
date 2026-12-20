@@ -7,15 +7,17 @@ interface Props {
   idPrefix?: string;
   size?: 'md' | 'lg';
   showSub?: boolean;
+  /** 'dark' = navy text for light backgrounds, 'light' = white text for dark backgrounds. */
+  tone?: 'dark' | 'light';
 }
 
-const { idPrefix = 'lg', size = 'md', showSub = true } = Astro.props;
+const { idPrefix = 'lg', size = 'md', showSub = true, tone = 'dark' } = Astro.props;
 const v = `${idPrefix}-v`;
 const s = `${idPrefix}-s`;
 const c = `${idPrefix}-c`;
 ---
 
-<span class={`logo logo-${size}`}>
+<span class={`logo logo-${size} logo-${tone}`}>
   <span class="logo-mark" aria-hidden="true">
     <svg viewBox="0 0 48 48" fill="none" focusable="false">
       <defs>
@@ -55,11 +57,10 @@ const c = `${idPrefix}-c`;
   }
 
   .logo-mark {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(8, 197, 232, 0.3);
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #061B36;
     display: grid;
     place-items: center;
     padding: 5px;
@@ -78,18 +79,22 @@ const c = `${idPrefix}-c`;
   }
 
   .logo-title {
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
 
   .logo-sub {
-    font-size: 9.5px;
-    letter-spacing: 0.24em;
-    color: var(--silver);
-    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 0.26em;
+    font-weight: 600;
   }
+
+  .logo-dark .logo-title { color: #061B36; }
+  .logo-dark .logo-sub { color: #66758A; }
+  .logo-light .logo-title { color: #FFFFFF; }
+  .logo-light .logo-sub { color: #A9B6C6; }
+  .logo-light .logo-mark { background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
 
   .logo-lg .logo-mark {
     width: 44px;

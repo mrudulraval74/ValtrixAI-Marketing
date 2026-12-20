@@ -1,40 +1,69 @@
 ---
+/**
+ * Section heading.
+ * - split (default): title on the left, supporting text on the right
+ * - left: stacked, left-aligned
+ * - center: stacked, centred
+ */
 interface Props {
   eyebrow?: string;
   title: string;
   lead?: string;
-  align?: 'center' | 'left';
+  align?: 'split' | 'left' | 'center';
   as?: 'h2' | 'h3';
 }
 
-const { eyebrow, title, lead, align = 'center', as: Tag = 'h2' } = Astro.props;
+const { eyebrow, title, lead, align = 'split', as: Tag = 'h2' } = Astro.props;
 ---
 
-<header class={`section-head align-${align}`}>
-  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <Tag class="heading-lg">{title}</Tag>
-  {lead && <p class="section-lead">{lead}</p>}
+<header class={`section-head sh-${align}`}>
+  <div class="sh-title">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <Tag class="heading-lg">{title}</Tag>
+  </div>
+  {lead && <p class="sh-lead">{lead}</p>}
 </header>
 
 <style>
   .section-head {
-    margin-bottom: clamp(32px, 5vw, 56px);
-    max-width: 760px;
+    margin-bottom: clamp(40px, 5vw, 64px);
   }
 
-  .align-center {
-    text-align: center;
+  .sh-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 24px clamp(32px, 6vw, 96px);
+    align-items: end;
+  }
+
+  .sh-left {
+    max-width: 720px;
+  }
+
+  .sh-center {
+    max-width: 720px;
     margin-inline: auto;
+    text-align: center;
   }
 
-  .section-lead {
-    margin-top: 14px;
-    font-size: clamp(1rem, 1.3vw, 1.12rem);
-    line-height: 1.7;
+  .sh-lead {
+    font-size: clamp(1.02rem, 1.3vw, 1.12rem);
+    line-height: 1.65;
     color: var(--text-secondary);
   }
 
-  :global(.section-dark) .section-lead {
+  .sh-left .sh-lead,
+  .sh-center .sh-lead {
+    margin-top: 16px;
+  }
+
+  :global(.section-dark) .sh-lead {
     color: var(--text-on-dark-muted);
+  }
+
+  @media (max-width: 860px) {
+    .sh-split {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

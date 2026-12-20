@@ -11,9 +11,9 @@ const playUrl = FITDECODED_PLAY_STORE_URL;
 
 // The three confirmed product pillars. Detailed features are added once confirmed.
 const pillars: { icon: IconName; title: string; desc: string }[] = [
-  { icon: 'activity', title: 'Intelligent fitness tracking', desc: 'Keep track of your fitness activity in one place, so your progress is easy to follow over time.' },
-  { icon: 'chart', title: 'Personalised insights', desc: 'Make sense of your own data with insights tailored to you, rather than generic numbers.' },
-  { icon: 'spark', title: 'AI-assisted guidance', desc: 'Get AI-assisted suggestions that help you decide what to focus on next in your fitness journey.' },
+  { icon: 'activity', title: 'Intelligent fitness tracking', desc: 'Keep your fitness activity in one place, so your progress is easy to follow over time.' },
+  { icon: 'chart', title: 'Personalised insights', desc: 'Make sense of your own data with insights tailored to you — not generic numbers.' },
+  { icon: 'spark', title: 'AI-assisted guidance', desc: 'Suggestions that help you decide what to focus on next in your fitness journey.' },
 ];
 
 const steps = [
@@ -26,10 +26,8 @@ const benefits = [
   { title: 'Clarity', desc: 'Understand your progress instead of guessing at it.' },
   { title: 'Personal relevance', desc: 'Insights based on your own journey, not someone else’s.' },
   { title: 'Steady motivation', desc: 'Clear next steps make it easier to keep going.' },
-  { title: 'Built with care', desc: `Developed by ${COMPANY.name}, a company that treats quality and privacy as design requirements.` },
+  { title: 'Built with care', desc: `Developed by ${COMPANY.name}, which treats quality and privacy as design requirements.` },
 ];
-
-const screens = ['Home', 'Insights', 'Guidance'];
 
 const jsonLd = [
   {
@@ -58,7 +56,6 @@ const jsonLd = [
   title="FitDecoded — AI-powered Fitness & Wellness App"
   description="FitDecoded by VERIQON TECHNOLOGIES is an AI-powered fitness and wellness app for Android, built around intelligent fitness tracking, personalised insights and AI-assisted guidance."
   jsonLd={jsonLd}
-  themeColor="#0C1411"
   ogImageAlt="FitDecoded — a product of VERIQON TECHNOLOGIES"
 >
   <div class="fd">
@@ -66,47 +63,92 @@ const jsonLd = [
     <section class="fd-hero">
       <div class="container">
         <Breadcrumbs items={[{ label: 'Products', href: '/products' }, { label: product.name }]} />
+
         <div class="fd-hero-grid">
           <div class="fd-hero-copy">
-            <p class="fd-status"><span class="fd-pulse" aria-hidden="true"></span>{product.status} · Android first</p>
-            <h1 class="fd-title">Fit<span>Decoded</span></h1>
-            <p class="fd-tagline">Understand your fitness. Improve it with intelligence.</p>
+            <div class="fd-lockup">
+              <span class="fd-logo" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <circle cx="16" cy="16" r="12" stroke="#0E1A14" stroke-opacity="0.12" stroke-width="4" />
+                  <circle cx="16" cy="16" r="12" stroke="#0E1A14" stroke-width="4" stroke-linecap="round" stroke-dasharray="56 76" transform="rotate(-90 16 16)" />
+                </svg>
+              </span>
+              <span class="fd-wordmark">FitDecoded</span>
+              <span class="fd-chip"><span class="fd-dot" aria-hidden="true"></span>{product.status}</span>
+            </div>
+
+            <h1 class="fd-h1">
+              <span class="sr-only">FitDecoded: </span>
+              Understand your fitness. <span class="fd-mark">Improve it</span> with intelligence.
+            </h1>
+
             <p class="fd-lead">
-              FitDecoded is an AI-powered fitness and wellness app that helps you understand and improve your fitness
-              journey — through intelligent tracking, personalised insights and AI-assisted guidance.
+              An AI-powered fitness and wellness app that brings together intelligent tracking, personalised insights
+              and AI-assisted guidance — coming first to Android.
             </p>
-            <div class="btn-row fd-actions">
+
+            <div class="fd-actions">
               {playUrl ? (
-                <a href={playUrl} class="fd-btn fd-btn-primary" rel="noopener" target="_blank">
-                  <Icon name="download" size={20} /> Get it on Google Play
+                <a href={playUrl} class="fd-store" rel="noopener" target="_blank">
+                  <svg class="fd-store-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l15-8.5z" fill="currentColor" /></svg>
+                  <span><small>Get it on</small>Google Play</span>
                 </a>
               ) : (
-                <span class="fd-btn fd-btn-primary" aria-disabled="true">
-                  <Icon name="download" size={20} /> Coming soon to Google Play
+                <span class="fd-store" aria-disabled="true">
+                  <svg class="fd-store-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l15-8.5z" fill="currentColor" /></svg>
+                  <span><small>Coming soon to</small>Google Play</span>
                 </span>
               )}
-              <a href="#android" class="fd-btn fd-btn-ghost">Android availability</a>
+              <a href="/contact?topic=fitdecoded" class="fd-link">
+                Ask about the launch <Icon name="arrow" size={16} />
+              </a>
             </div>
-            <p class="fd-by">A product of <a href="/">{COMPANY.name}</a></p>
           </div>
 
-          <div class="fd-phone-wrap">
-            <div class="fd-phone" role="img" aria-label="Placeholder for the FitDecoded app home screen">
-              <div class="fd-phone-notch" aria-hidden="true"></div>
-              <div class="fd-screen">
-                <svg class="fd-rings" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                  <circle cx="60" cy="60" r="48" stroke="rgba(184,243,74,0.16)" stroke-width="10" />
-                  <circle cx="60" cy="60" r="48" stroke="#B8F34A" stroke-width="10" stroke-linecap="round" stroke-dasharray="230 302" transform="rotate(-90 60 60)" />
-                  <circle cx="60" cy="60" r="32" stroke="rgba(61,220,151,0.16)" stroke-width="9" />
-                  <circle cx="60" cy="60" r="32" stroke="#3DDC97" stroke-width="9" stroke-linecap="round" stroke-dasharray="130 201" transform="rotate(-90 60 60)" />
-                  <circle cx="60" cy="60" r="18" stroke="rgba(255,122,89,0.16)" stroke-width="8" />
-                  <circle cx="60" cy="60" r="18" stroke="#FF7A59" stroke-width="8" stroke-linecap="round" stroke-dasharray="70 113" transform="rotate(-90 60 60)" />
-                </svg>
-                <div class="fd-skel" aria-hidden="true"><span></span><span></span><span></span></div>
-                <p class="fd-placeholder-tag">App screenshot coming soon</p>
+          <figure class="fd-visual">
+            <div class="fd-blob" aria-hidden="true"></div>
+
+            <div class="fd-phone" role="img" aria-label="Concept preview of the FitDecoded app home screen">
+              <div class="fd-screen" aria-hidden="true">
+                <div class="fd-statusbar"><span>9:41</span><span class="fd-island"></span><span class="fd-sig"></span></div>
+                <p class="fd-greet">Good morning</p>
+                <p class="fd-screen-title">Your week</p>
+
+                <div class="fd-ring-card">
+                  <svg viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="50" stroke="#EEF1EA" stroke-width="12" />
+                    <circle cx="60" cy="60" r="50" stroke="#C4F14B" stroke-width="12" stroke-linecap="round" stroke-dasharray="235 314" transform="rotate(-90 60 60)" />
+                    <circle cx="60" cy="60" r="33" stroke="#EEF1EA" stroke-width="10" />
+                    <circle cx="60" cy="60" r="33" stroke="#0E1A14" stroke-width="10" stroke-linecap="round" stroke-dasharray="140 207" transform="rotate(-90 60 60)" />
+                  </svg>
+                  <div class="fd-ring-legend">
+                    <span><i class="lg-lime"></i>Activity</span>
+                    <span><i class="lg-ink"></i>Consistency</span>
+                  </div>
+                </div>
+
+                <div class="fd-tile">
+                  <span class="fd-tile-icon"><Icon name="chart" size={16} /></span>
+                  <span><b>Insight</b>Personalised to your progress</span>
+                </div>
+                <div class="fd-tile">
+                  <span class="fd-tile-icon is-lime"><Icon name="spark" size={16} /></span>
+                  <span><b>Guidance</b>Your suggested next step</span>
+                </div>
+
+                <div class="fd-tabbar"><i class="on"></i><i></i><i></i></div>
               </div>
             </div>
-          </div>
+
+            <div class="fd-float fd-float-a" aria-hidden="true">
+              <span class="fd-tile-icon is-lime"><Icon name="spark" size={16} /></span>AI-assisted guidance
+            </div>
+            <div class="fd-float fd-float-b" aria-hidden="true">
+              <span class="fd-tile-icon"><Icon name="activity" size={16} /></span>Intelligent tracking
+            </div>
+
+            <figcaption class="fd-caption">Concept preview — final app design may differ.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -116,77 +158,50 @@ const jsonLd = [
       <div class="container">
         <header class="fd-head">
           <p class="fd-eyebrow">What FitDecoded does</p>
-          <h2 class="fd-h2">Built around three ideas</h2>
+          <h2 class="fd-h2">Built around three ideas.</h2>
         </header>
-        <div class="grid-3">
-          {pillars.map((p) => (
-            <div class="fd-card">
-              <div class="fd-icon"><Icon name={p.icon} /></div>
-              <h3 class="fd-card-title">{p.title}</h3>
-              <p class="fd-card-text">{p.desc}</p>
-            </div>
+        <div class="fd-pillars">
+          {pillars.map((p, i) => (
+            <article class="fd-pillar">
+              <span class="fd-pillar-num">0{i + 1}</span>
+              <span class="fd-pillar-icon"><Icon name={p.icon} size={22} /></span>
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+            </article>
           ))}
         </div>
-        <p class="fd-note">
-          <strong>Feature details:</strong> a full feature list will be published here as features are confirmed for release.
-        </p>
+        <p class="fd-note">A detailed feature list will be published here as features are confirmed for release.</p>
       </div>
     </section>
 
-    <!-- Screens -->
-    <section class="fd-section fd-alt">
-      <div class="container">
-        <header class="fd-head">
-          <p class="fd-eyebrow">Mobile-first</p>
-          <h2 class="fd-h2">Designed for your phone</h2>
-          <p class="fd-sub">FitDecoded is designed for mobile from the start. App screenshots will appear here closer to release.</p>
-        </header>
-        <ul class="fd-screens">
-          {screens.map((s) => (
-            <li class="fd-mini-phone">
-              <div class="fd-mini-screen" role="img" aria-label={`Placeholder for the FitDecoded ${s} screen`}>
-                <span class="fd-mini-label">{s}</span>
-                <span class="fd-mini-ph">Screenshot placeholder</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="fd-section">
-      <div class="container">
-        <header class="fd-head">
+    <!-- How it works + benefits -->
+    <section class="fd-section fd-tint">
+      <div class="container fd-split">
+        <div>
           <p class="fd-eyebrow">How it works</p>
           <h2 class="fd-h2">Track. Understand. Improve.</h2>
-        </header>
-        <ol class="fd-steps">
-          {steps.map((s, i) => (
-            <li class="fd-step">
-              <span class="fd-step-num">{i + 1}</span>
-              <h3 class="fd-card-title">{s.title}</h3>
-              <p class="fd-card-text">{s.desc}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    <!-- Benefits -->
-    <section class="fd-section fd-alt">
-      <div class="container">
-        <header class="fd-head">
+          <ol class="fd-steps">
+            {steps.map((s, i) => (
+              <li>
+                <span class="fd-step-num">{i + 1}</span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="fd-benefits">
           <p class="fd-eyebrow">Why it helps</p>
-          <h2 class="fd-h2">Benefits for you</h2>
-        </header>
-        <div class="grid-4">
-          {benefits.map((b) => (
-            <div class="fd-benefit">
-              <h3 class="fd-card-title">{b.title}</h3>
-              <p class="fd-card-text">{b.desc}</p>
-            </div>
-          ))}
+          <ul>
+            {benefits.map((b) => (
+              <li>
+                <h3>{b.title}</h3>
+                <p>{b.desc}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -194,54 +209,55 @@ const jsonLd = [
     <!-- Android -->
     <section class="fd-section" id="android">
       <div class="container">
-        <div class="fd-android">
+        <div class="fd-band">
           <div>
-            <p class="fd-eyebrow">Availability</p>
-            <h2 class="fd-h2">Coming first to Android</h2>
-            <p class="fd-sub">
-              FitDecoded will launch on Android through Google Play. Availability on other platforms has not been announced.
+            <p class="fd-eyebrow fd-eyebrow-lime">Availability</p>
+            <h2 class="fd-h2 fd-h2-light">Coming first to Android.</h2>
+            <p class="fd-band-text">
+              FitDecoded will launch on Google Play. Availability on other platforms has not been announced.
             </p>
           </div>
-          <div class="fd-android-cta">
+          <div class="fd-band-actions">
             {playUrl ? (
-              <a href={playUrl} class="fd-btn fd-btn-primary" rel="noopener" target="_blank">
-                <Icon name="download" size={20} /> Get it on Google Play
+              <a href={playUrl} class="fd-store fd-store-light" rel="noopener" target="_blank">
+                <svg class="fd-store-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l15-8.5z" fill="currentColor" /></svg>
+                <span><small>Get it on</small>Google Play</span>
               </a>
             ) : (
-              <>
-                <span class="fd-btn fd-btn-primary" aria-disabled="true">
-                  <Icon name="download" size={20} /> Coming soon to Google Play
-                </span>
-                <a href="/contact?topic=fitdecoded" class="fd-btn fd-btn-ghost">Ask about the launch</a>
-              </>
+              <span class="fd-store fd-store-light" aria-disabled="true">
+                <svg class="fd-store-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l15-8.5z" fill="currentColor" /></svg>
+                <span><small>Coming soon to</small>Google Play</span>
+              </span>
             )}
+            <a href="/contact?topic=fitdecoded" class="fd-link fd-link-light">Get launch updates <Icon name="arrow" size={16} /></a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Support & privacy -->
-    <section class="fd-section fd-alt">
-      <div class="container grid-2">
-        <div class="fd-card">
-          <div class="fd-icon"><Icon name="message" /></div>
-          <h2 class="fd-card-title">Support</h2>
-          <p class="fd-card-text">
-            Questions about FitDecoded? Contact the team at
-            <a href={mailto('FitDecoded support')}>{CONTACT_EMAIL}</a> or use the
-            <a href="/contact?topic=fitdecoded-support">contact form</a>.
-          </p>
-        </div>
-        <div class="fd-card">
-          <div class="fd-icon"><Icon name="lock" /></div>
-          <h2 class="fd-card-title">Privacy</h2>
-          <p class="fd-card-text">
-            Read how FitDecoded will handle your information in the
-            <a href="/privacy#fitdecoded">FitDecoded section of our privacy policy</a>.
-          </p>
-        </div>
-      </div>
+    <section class="fd-section fd-section-tight">
       <div class="container">
+        <div class="fd-help">
+          <div>
+            <h2 class="fd-h3">Support</h2>
+            <p>
+              Questions about FitDecoded? Email <a href={mailto('FitDecoded support')}>{CONTACT_EMAIL}</a> or use the
+              <a href="/contact?topic=fitdecoded-support">contact form</a>.
+            </p>
+          </div>
+          <div>
+            <h2 class="fd-h3">Privacy</h2>
+            <p>
+              See how FitDecoded will handle your information in the
+              <a href="/privacy#fitdecoded">FitDecoded section of our privacy policy</a>.
+            </p>
+          </div>
+          <div>
+            <h2 class="fd-h3">The company</h2>
+            <p>FitDecoded is a product of <a href="/">{COMPANY.name}</a>.</p>
+          </div>
+        </div>
         <p class="fd-disclaimer">
           FitDecoded is intended for general fitness and wellness purposes. It is not a medical device and does not
           replace advice from a qualified health professional.
@@ -253,425 +269,648 @@ const jsonLd = [
 
 <style>
   .fd {
-    --fd-bg: var(--fit-ink);
-    --fd-bg-2: var(--fit-ink-2);
-    --fd-line: rgba(255, 255, 255, 0.08);
-    --fd-text: #E9F0EC;
-    --fd-muted: #A3B3AA;
+    --fd-bg: #F6F7F2;
+    --fd-surface: #FFFFFF;
+    --fd-ink: #0E1A14;
+    --fd-muted: #56655C;
+    --fd-line: #E2E6DC;
+    --fd-lime: #C4F14B;
+    --fd-green: #2E7D4F;
     background: var(--fd-bg);
-    color: var(--fd-text);
+    color: var(--fd-ink);
   }
 
-  .fd section:not(.fd-hero) a:not(.fd-btn),
-  .fd-by a {
-    color: var(--fit-lime);
+  .fd :global(:focus-visible) {
+    outline-color: var(--fd-ink);
+  }
+
+  .fd h1, .fd h2, .fd h3 {
+    color: var(--fd-ink);
+  }
+
+  .fd p a {
+    color: var(--fd-ink);
+    font-weight: 650;
     text-decoration: underline;
+    text-decoration-color: var(--fd-lime);
+    text-decoration-thickness: 2px;
     text-underline-offset: 3px;
   }
 
-  .fd :global(:focus-visible) { outline-color: var(--fit-lime); }
-
+  /* ---------- Hero ---------- */
   .fd-hero {
-    position: relative;
+    padding: clamp(24px, 3vw, 36px) 0 clamp(56px, 7vw, 96px);
     overflow: hidden;
-    padding: clamp(28px, 4vw, 48px) 0 clamp(56px, 8vw, 104px);
-    background:
-      radial-gradient(700px 420px at 85% 20%, rgba(184, 243, 74, 0.14), transparent 60%),
-      radial-gradient(600px 400px at 0% 100%, rgba(61, 220, 151, 0.10), transparent 60%),
-      var(--fd-bg);
   }
 
   .fd-hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: clamp(40px, 6vw, 80px);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(40px, 6vw, 88px);
     align-items: center;
+    margin-top: clamp(8px, 2vw, 24px);
   }
 
-  .fd-status {
+  .fd-lockup {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+  }
+
+  .fd-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--fd-lime);
+    display: grid;
+    place-items: center;
+    padding: 5px;
+  }
+
+  .fd-logo svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .fd-wordmark {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .fd-chip {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 7px 14px;
+    gap: 7px;
+    padding: 5px 11px;
     border-radius: var(--radius-full);
-    background: rgba(184, 243, 74, 0.1);
-    border: 1px solid rgba(184, 243, 74, 0.3);
-    color: var(--fit-lime);
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .fd-pulse {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--fit-lime);
-    box-shadow: 0 0 0 4px rgba(184, 243, 74, 0.2);
-  }
-
-  .fd-title {
-    margin-top: 22px;
-    font-size: clamp(3rem, 8vw, 5.6rem);
-    font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 1;
-    color: #FFFFFF;
-  }
-
-  .fd-title span {
-    color: var(--fit-lime);
-  }
-
-  .fd-tagline {
-    margin-top: 16px;
-    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+    background: var(--fd-surface);
+    border: 1px solid var(--fd-line);
+    font-size: 12.5px;
     font-weight: 650;
-    letter-spacing: -0.02em;
-    color: #FFFFFF;
+    color: var(--fd-muted);
+  }
+
+  .fd-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--fd-green);
+  }
+
+  .fd-h1 {
+    margin-top: 28px;
+    font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    max-width: 14ch;
+  }
+
+  .fd-mark {
+    background: linear-gradient(transparent 58%, var(--fd-lime) 58%, var(--fd-lime) 92%, transparent 92%);
+    padding: 0 0.06em;
+    margin: 0 -0.06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .fd-lead {
-    margin-top: 16px;
-    max-width: 560px;
-    font-size: clamp(1rem, 1.4vw, 1.12rem);
-    line-height: 1.75;
-    color: var(--fd-muted);
-  }
-
-  .fd-actions {
-    margin-top: 32px;
-  }
-
-  .fd-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 52px;
-    padding: 12px 24px;
-    border-radius: var(--radius-full);
-    font-weight: 700;
-    font-size: 15px;
-    transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
-  }
-
-  .fd-btn-primary {
-    background: var(--fit-lime);
-    color: var(--fit-ink);
-  }
-
-  a.fd-btn-primary:hover {
-    transform: translateY(-1px);
-    background: #C9FA6A;
-  }
-
-  .fd-btn[aria-disabled='true'] {
-    background: rgba(184, 243, 74, 0.14);
-    color: var(--fit-lime);
-    border: 1px dashed rgba(184, 243, 74, 0.5);
-    cursor: default;
-  }
-
-  .fd-btn-ghost {
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-  }
-
-  .fd-btn-ghost:hover {
-    border-color: var(--fit-lime);
-  }
-
-  .fd-by {
     margin-top: 24px;
-    font-size: 13px;
-    color: var(--fd-muted);
-  }
-
-  /* Phone mockup */
-  .fd-phone-wrap {
-    display: flex;
-    justify-content: center;
-  }
-
-  .fd-phone {
-    position: relative;
-    width: min(300px, 78vw);
-    aspect-ratio: 9 / 19;
-    border-radius: 44px;
-    padding: 12px;
-    background: linear-gradient(160deg, #26332D, #101814);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(184, 243, 74, 0.06);
-    transform: rotate(3deg);
-  }
-
-  .fd-phone-notch {
-    position: absolute;
-    top: 22px;
-    left: 50%;
-    width: 80px;
-    height: 22px;
-    border-radius: 12px;
-    background: #050807;
-    transform: translateX(-50%);
-    z-index: 1;
-  }
-
-  .fd-screen {
-    height: 100%;
-    border-radius: 34px;
-    background: linear-gradient(180deg, #16221D, #0C1411);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 28px;
-    padding: 56px 22px 28px;
-  }
-
-  .fd-rings {
-    width: 62%;
-  }
-
-  .fd-skel {
-    width: 100%;
-    display: grid;
-    gap: 10px;
-  }
-
-  .fd-skel span {
-    height: 42px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-  }
-
-  .fd-placeholder-tag,
-  .fd-mini-ph {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--fd-muted);
-    padding: 6px 12px;
-    border-radius: var(--radius-full);
-    border: 1px dashed rgba(255, 255, 255, 0.2);
-    text-align: center;
-  }
-
-  /* Sections */
-  .fd-section {
-    padding: clamp(64px, 8vw, 104px) 0;
-  }
-
-  .fd-alt {
-    background: var(--fd-bg-2);
-    border-top: 1px solid var(--fd-line);
-    border-bottom: 1px solid var(--fd-line);
-  }
-
-  .fd-head {
-    max-width: 680px;
-    margin-bottom: clamp(32px, 4vw, 48px);
-  }
-
-  .fd-eyebrow {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--fit-mint);
-    margin-bottom: 12px;
-  }
-
-  .fd-h2 {
-    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    color: #FFFFFF;
-  }
-
-  .fd-sub {
-    margin-top: 14px;
-    font-size: 1.05rem;
+    max-width: 50ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.18rem);
     line-height: 1.7;
     color: var(--fd-muted);
   }
 
-  .fd-card,
-  .fd-benefit {
-    padding: clamp(24px, 3vw, 32px);
-    border-radius: 22px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--fd-line);
+  .fd-actions {
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 28px;
   }
 
-  .fd-icon {
-    width: 48px;
-    height: 48px;
+  .fd-store {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 10px 22px 10px 18px;
+    border-radius: 14px;
+    background: var(--fd-ink);
+    color: #FFFFFF;
+    line-height: 1.15;
+    transition: transform 0.2s var(--ease);
+  }
+
+  a.fd-store:hover {
+    transform: translateY(-2px);
+  }
+
+  .fd-store[aria-disabled='true'] {
+    cursor: default;
+  }
+
+  .fd-store-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--fd-lime);
+  }
+
+  .fd-store span {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .fd-store small {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .fd-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--fd-ink);
+  }
+
+  .fd-link :global(svg) {
+    transition: transform 0.2s var(--ease);
+  }
+
+  .fd-link:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  /* ---------- Phone concept ---------- */
+  .fd-visual {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    padding: 24px 0 8px;
+  }
+
+  .fd-blob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(440px, 92%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #DDF98C 0%, var(--fd-lime) 55%, #A9DB34 100%);
+    transform: translate(-50%, -52%);
+  }
+
+  .fd-phone {
+    position: relative;
+    width: min(280px, 72vw);
+    aspect-ratio: 9 / 18.5;
+    padding: 10px;
+    border-radius: 42px;
+    background: var(--fd-ink);
+    box-shadow:
+      0 50px 80px -30px rgba(14, 26, 20, 0.45),
+      0 20px 30px -20px rgba(14, 26, 20, 0.3);
+  }
+
+  .fd-screen {
+    height: 100%;
+    border-radius: 33px;
+    background: #FAFBF7;
+    padding: 14px 16px 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .fd-statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0 6px;
+  }
+
+  .fd-island {
+    width: 70px;
+    height: 20px;
+    border-radius: 12px;
+    background: var(--fd-ink);
+  }
+
+  .fd-sig {
+    width: 22px;
+    height: 9px;
+    border-radius: 3px;
+    border: 1.5px solid var(--fd-ink);
+  }
+
+  .fd-greet {
+    margin-top: 18px;
+    font-size: 11.5px;
+    color: var(--fd-muted);
+  }
+
+  .fd-screen-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .fd-ring-card {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 20px;
+    background: #FFFFFF;
+    border: 1px solid #EEF1EA;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+  }
+
+  .fd-ring-card svg {
+    width: 58%;
+  }
+
+  .fd-ring-legend {
+    display: flex;
+    gap: 14px;
+    font-size: 10.5px;
+    font-weight: 650;
+    color: var(--fd-muted);
+  }
+
+  .fd-ring-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .fd-ring-legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .lg-lime { background: var(--fd-lime); }
+  .lg-ink { background: var(--fd-ink); }
+
+  .fd-tile {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
     border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid #EEF1EA;
+    font-size: 10.5px;
+    color: var(--fd-muted);
+    line-height: 1.3;
+  }
+
+  .fd-tile b {
+    display: block;
+    font-size: 12px;
+    color: var(--fd-ink);
+  }
+
+  .fd-tile-icon {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
     display: grid;
     place-items: center;
-    color: var(--fit-ink);
-    background: var(--fit-lime);
-    margin-bottom: 20px;
+    background: #EEF1EA;
+    color: var(--fd-ink);
   }
 
-  .fd-card-title {
-    font-size: 1.15rem;
+  .fd-tile-icon.is-lime {
+    background: var(--fd-lime);
+  }
+
+  .fd-tabbar {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-around;
+    padding-top: 10px;
+  }
+
+  .fd-tabbar i {
+    width: 22px;
+    height: 4px;
+    border-radius: 4px;
+    background: #DCE1D6;
+  }
+
+  .fd-tabbar i.on {
+    background: var(--fd-ink);
+  }
+
+  .fd-float {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px 10px 10px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 18px 40px -18px rgba(14, 26, 20, 0.35);
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .fd-float-a {
+    top: 22%;
+    left: max(0px, calc(50% - 250px));
+  }
+
+  .fd-float-b {
+    bottom: 22%;
+    right: max(0px, calc(50% - 250px));
+  }
+
+  .fd-caption {
+    position: relative;
+    margin-top: 22px;
+    font-size: 12.5px;
+    color: var(--fd-muted);
+  }
+
+  /* ---------- Sections ---------- */
+  .fd-section {
+    padding: clamp(64px, 8vw, 104px) 0;
+  }
+
+  .fd-section-tight {
+    padding-top: clamp(24px, 4vw, 40px);
+  }
+
+  .fd-tint {
+    background: #EDF0E7;
+  }
+
+  .fd-head {
+    max-width: 640px;
+    margin-bottom: clamp(32px, 4vw, 48px);
+  }
+
+  .fd-eyebrow {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fd-green);
+    margin-bottom: 12px;
+  }
+
+  .fd-eyebrow-lime {
+    color: var(--fd-lime);
+  }
+
+  .fd-h2 {
+    font-size: clamp(2rem, 3.6vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+
+  .fd .fd-h2-light {
     color: #FFFFFF;
+  }
+
+  .fd-h3 {
+    font-size: 1.1rem;
+    font-weight: 750;
     margin-bottom: 8px;
   }
 
-  .fd-card-text {
+  .fd-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 24px);
+  }
+
+  .fd-pillar {
+    position: relative;
+    padding: clamp(26px, 3vw, 34px);
+    border-radius: 24px;
+    background: var(--fd-surface);
+    border: 1px solid var(--fd-line);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .fd-pillar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 40px -28px rgba(14, 26, 20, 0.35);
+  }
+
+  .fd-pillar-num {
+    position: absolute;
+    top: 26px;
+    right: 28px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #A3AE9F;
+  }
+
+  .fd-pillar-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--fd-lime);
+    color: var(--fd-ink);
+    margin-bottom: 28px;
+  }
+
+  .fd-pillar h3 {
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .fd-pillar p,
+  .fd-steps p,
+  .fd-benefits p,
+  .fd-help p {
     font-size: 15px;
     line-height: 1.7;
     color: var(--fd-muted);
   }
 
   .fd-note {
-    margin-top: 28px;
-    padding: 14px 18px;
-    border-radius: 14px;
-    border: 1px dashed rgba(184, 243, 74, 0.35);
+    margin-top: 20px;
+    font-size: 13.5px;
     color: var(--fd-muted);
-    font-size: 14px;
   }
 
-  .fd-note strong {
-    color: #FFFFFF;
-  }
-
-  .fd-screens {
-    list-style: none;
+  .fd-split {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 220px));
-    justify-content: center;
-    gap: clamp(16px, 3vw, 40px);
-  }
-
-  .fd-mini-phone {
-    aspect-ratio: 9 / 18;
-    border-radius: 30px;
-    padding: 8px;
-    background: linear-gradient(160deg, #26332D, #101814);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .fd-mini-phone:nth-child(2) {
-    transform: translateY(-20px);
-  }
-
-  .fd-mini-screen {
-    height: 100%;
-    border-radius: 23px;
-    background: linear-gradient(180deg, #1A2822, #0C1411);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    padding: 16px;
-  }
-
-  .fd-mini-label {
-    font-size: 18px;
-    font-weight: 800;
-    color: #FFFFFF;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 7vw, 96px);
+    align-items: start;
   }
 
   .fd-steps {
     list-style: none;
+    margin-top: 36px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(16px, 3vw, 28px);
-    counter-reset: step;
   }
 
-  .fd-step {
+  .fd-steps li {
     position: relative;
-    padding: 28px;
-    border-radius: 22px;
-    border: 1px solid var(--fd-line);
-    background: rgba(255, 255, 255, 0.02);
+    display: flex;
+    gap: 20px;
+    padding-bottom: 28px;
+  }
+
+  .fd-steps li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 44px;
+    bottom: 4px;
+    width: 2px;
+    background: #D3D9CC;
   }
 
   .fd-step-num {
-    display: grid;
-    place-items: center;
+    flex-shrink: 0;
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    margin-bottom: 18px;
-    font-weight: 800;
-    color: var(--fit-ink);
-    background: var(--fit-mint);
-  }
-
-  .fd-android {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-    gap: 32px;
-    align-items: center;
-    padding: clamp(32px, 5vw, 56px);
-    border-radius: 28px;
-    background:
-      radial-gradient(500px 240px at 100% 0%, rgba(184, 243, 74, 0.16), transparent 60%),
-      var(--fd-bg-2);
-    border: 1px solid rgba(184, 243, 74, 0.2);
+    place-items: center;
+    font-weight: 800;
+    background: var(--fd-ink);
+    color: var(--fd-lime);
   }
 
-  .fd-android-cta {
+  .fd-steps h3 {
+    font-size: 1.15rem;
+    margin: 7px 0 4px;
+  }
+
+  .fd-benefits ul {
+    list-style: none;
     display: grid;
     gap: 12px;
   }
 
+  .fd-benefits li {
+    padding: 20px 22px;
+    border-radius: 18px;
+    background: var(--fd-surface);
+    border: 1px solid var(--fd-line);
+  }
+
+  .fd-benefits h3 {
+    font-size: 1.02rem;
+    margin-bottom: 4px;
+  }
+
+  .fd-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) auto;
+    gap: 32px 48px;
+    align-items: center;
+    padding: clamp(36px, 5vw, 64px);
+    border-radius: 32px;
+    background:
+      radial-gradient(520px 260px at 100% 0%, rgba(196, 241, 75, 0.18), transparent 65%),
+      var(--fd-ink);
+  }
+
+  .fd-band-text {
+    margin-top: 14px;
+    max-width: 46ch;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #B5C2B9;
+  }
+
+  .fd-band-actions {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+  }
+
+  .fd-store-light {
+    background: var(--fd-lime);
+    color: var(--fd-ink);
+  }
+
+  .fd-store-light .fd-store-icon {
+    color: var(--fd-ink);
+  }
+
+  .fd .fd-link-light {
+    color: #FFFFFF;
+  }
+
+  .fd-help {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 56px);
+    padding-top: 32px;
+    border-top: 1px solid var(--fd-line);
+  }
+
   .fd-disclaimer {
-    margin-top: 28px;
+    margin-top: 40px;
     font-size: 13px;
     line-height: 1.6;
     color: var(--fd-muted);
   }
 
-  @media (max-width: 900px) {
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
     .fd-hero-grid,
-    .fd-android {
+    .fd-split,
+    .fd-band {
       grid-template-columns: 1fr;
     }
-    .fd-phone {
-      transform: none;
+    .fd-h1 {
+      max-width: 16ch;
+    }
+    .fd-pillars {
+      grid-template-columns: 1fr;
     }
   }
 
-  @media (max-width: 680px) {
-    .fd-steps {
+  @media (max-width: 720px) {
+    .fd-help {
       grid-template-columns: 1fr;
     }
-    .fd-screens {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .fd-float {
+      display: none;
     }
-    .fd-mini-phone {
-      border-radius: 18px;
-      padding: 5px;
+    .fd-actions {
+      flex-direction: column;
+      align-items: stretch;
     }
-    .fd-mini-screen {
-      border-radius: 14px;
-      padding: 8px;
+    .fd-store {
+      justify-content: center;
     }
-    .fd-mini-label {
-      font-size: 13px;
-    }
-    .fd-mini-ph {
-      font-size: 8.5px;
-      letter-spacing: 0.06em;
-      padding: 4px 6px;
-    }
-    .fd-mini-phone:nth-child(2) {
-      transform: none;
-    }
-    .fd-btn {
-      width: 100%;
+    .fd-link {
+      justify-content: center;
     }
   }
 </style>
