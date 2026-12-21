@@ -129,8 +129,9 @@ const toc = [
 
   <h3>Crash and diagnostic information</h3>
   <p>
-    When the app crashes or hits an error, it may send a crash record to our backend containing technical details such
-    as the error, app version, device model and Android version, so we can fix problems.
+    When the app crashes or hits an error, it may send a crash record containing technical details such as the error,
+    app version, device model and Android version, so we can fix problems. Crash records go only to our own backend
+    (Supabase). FitDecoded does not include any third-party analytics, crash-reporting or advertising SDKs.
   </p>
 
   <h3>Messages to us</h3>
@@ -242,7 +243,11 @@ const toc = [
     your FitDecoded data.
   </p>
   <ul>
-    <li>The backup is encrypted with your password before it leaves your phone.</li>
+    <li>
+      The backup is encrypted on your phone before upload, using a <strong>backup password you choose</strong>. This is
+      separate from your FitDecoded login password. We never receive it, so if you lose it, the backup cannot be
+      recovered by you or by us.
+    </li>
     <li>The backup is stored in your own Google Drive account, not on our servers.</li>
     <li>The app cannot see, open or change any of your other Google Drive files.</li>
     <li>
@@ -281,22 +286,30 @@ const toc = [
   <h3>On our servers</h3>
   <p>
     We use Supabase to hold your account, your trial and subscription records, AI usage records and crash records.
-    If you turn on <strong>cloud sync</strong>, an encrypted copy of your app data is also stored with Supabase so you
-    can restore it or use it on another device. Cloud sync is off unless you turn it on.
+    If you turn on <strong>cloud sync</strong>, your app data is encrypted on your phone with a sync passphrase before
+    it is uploaded, and the encrypted copy is stored with Supabase so you can restore it or use it on another device.
+    Cloud sync is off unless you turn it on.
   </p>
   <h3>Security</h3>
   <p>
     We take reasonable technical and organisational measures to protect your information, including encrypting cloud
-    sync and Google Drive backups and limiting access to people and systems that need it. However, no method of
+    sync and Google Drive backups on your phone before upload, and limiting access to people and systems that need it. However, no method of
     transmission or storage is completely secure, and we cannot guarantee absolute security.
   </p>
   <h3>Retention</h3>
   <p>
-    We keep your information on our servers while your account is active. When you delete your account, your account
-    and the cloud data linked to it are deleted from our systems. Copies may remain for a limited time in our service
-    providers' routine backups until those backups expire, and we may keep limited records where the law requires us
-    to, for example records of transactions. Data stored only on your phone or in your own Google Drive stays under
-    your control.
+    We keep your account and cloud data on our servers while your account is active.
+  </p>
+  <ul>
+    <li><strong>After account deletion:</strong> your account and the cloud data linked to it are deleted within 30 days.</li>
+    <li><strong>Crash records and AI usage logs:</strong> kept for up to 90 days, then deleted.</li>
+    <li>
+      <strong>Legal records:</strong> we may keep limited records for longer where the law requires us to, for example
+      records of transactions.
+    </li>
+  </ul>
+  <p>
+    Data stored only on your phone or in your own Google Drive stays under your control.
   </p>
 
   <h2 id="sharing">10. Information sharing and disclosure</h2>
@@ -335,7 +348,7 @@ const toc = [
   <ul>
     <li>
       <strong>In the app:</strong> open the <em>Account</em> screen and tap <em>Delete account</em>. This deletes your
-      account and the cloud data linked to it from our servers.
+      account and the cloud data linked to it from our servers within 30 days.
     </li>
     <li>
       <strong>By email:</strong> if you no longer have the app, send a request to
@@ -366,8 +379,8 @@ const toc = [
 
   <h2 id="cookies">15. Cookies and tracking</h2>
   <p>
-    <strong>In the app:</strong> FitDecoded does not use cookies. It stores your data and a sign-in session on your
-    phone so the app works and you stay signed in. We do not sell your data or use it for advertising.
+    <strong>In the app:</strong> FitDecoded does not use cookies, and it contains no third-party analytics or
+    advertising SDKs. It stores your data and a sign-in session on your phone so the app works and you stay signed in. We do not sell your data or use it for advertising.
   </p>
   <p>
     <strong>On our website:</strong> the {COMPANY.name} website does not currently set cookies or use analytics or
@@ -398,7 +411,7 @@ const toc = [
     Name: {GRIEVANCE_OFFICER}<br />
     Email: <a href={privacyMail('FitDecoded grievance')}>{SUPPORT_EMAIL}</a><br />
     {COMPANY.name}<br />
-    Address: 102, Girdhari Chembers, Nava Road, Khergam
+    Address: 102, Girdhari Chambers, Nava Road, Khergam, Gujarat 396040, India
   </p>
   <p>
     For general questions about {COMPANY.name} that are not about privacy, email
