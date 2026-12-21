@@ -1,12 +1,15 @@
 ---
 /**
- * FitDecoded Privacy Policy — public URL required for the Google Play listing.
- * Text in <span class="ph"> is a placeholder that must be confirmed before launch.
+ * FitDecoded Privacy Policy — public URL used in Play Console, the Google Auth Platform
+ * branding page and inside the app. Statements here must match what the app actually does.
+ * Text in <span class="ph"> is a placeholder that must be confirmed before Google review.
  */
 import LegalPage from '../components/LegalPage.astro';
 import { COMPANY, CONTACT_EMAIL, SUPPORT_EMAIL, mailto } from '../data/site';
 
 const privacyMail = (subject: string) => mailto(subject, undefined, SUPPORT_EMAIL);
+
+const GRIEVANCE_OFFICER = 'Mrudul Raval';
 
 const toc = [
   { id: 'introduction', label: '1. Introduction' },
@@ -16,15 +19,16 @@ const toc = [
   { id: 'how-we-use', label: '5. How we use information' },
   { id: 'ai-features', label: '6. AI-powered features' },
   { id: 'service-providers', label: '7. Service providers' },
-  { id: 'storage-security-retention', label: '8. Storage, security & retention' },
-  { id: 'sharing', label: '9. Sharing and disclosure' },
-  { id: 'your-rights', label: '10. Your rights' },
-  { id: 'account-deletion', label: '11. Account & data deletion' },
-  { id: 'children', label: "12. Children's privacy" },
-  { id: 'international', label: '13. International processing' },
-  { id: 'cookies', label: '14. Cookies & tracking' },
-  { id: 'changes', label: '15. Changes to this policy' },
-  { id: 'contact', label: '16. Contact us' },
+  { id: 'google-services', label: '8. Google Drive & Health Connect' },
+  { id: 'storage-security-retention', label: '9. Storage, security & retention' },
+  { id: 'sharing', label: '10. Sharing and disclosure' },
+  { id: 'your-rights', label: '11. Your rights' },
+  { id: 'account-deletion', label: '12. Account & data deletion' },
+  { id: 'children', label: "13. Children's privacy" },
+  { id: 'international', label: '14. International processing' },
+  { id: 'cookies', label: '15. Cookies & tracking' },
+  { id: 'changes', label: '16. Changes to this policy' },
+  { id: 'contact', label: '17. Contact us' },
 ];
 ---
 
@@ -33,14 +37,14 @@ const toc = [
   seoTitle="Privacy Policy | FitDecoded - VERIQON TECHNOLOGIES"
   eyebrow="FitDecoded · Legal"
   description="Read how FitDecoded, the AI-powered fitness and wellness app by VERIQON TECHNOLOGIES, collects, uses, shares and protects your personal information, and how to access, correct or delete it."
-  effective="[Effective date — to be confirmed]"
-  updated="20 December 2026"
+  effective="21 December 2026"
+  updated="21 December 2026"
   toc={toc}
 >
   <h2 id="introduction">1. Introduction</h2>
   <p>
     This Privacy Policy explains how <strong>FitDecoded</strong> handles your personal information. FitDecoded is an
-    AI-powered fitness and wellness application owned and operated by <strong>{COMPANY.name}</strong>
+    AI-powered fitness and wellness application for Android, owned and operated by <strong>{COMPANY.name}</strong>
     ("we", "us", "our"), a technology company based in India.
   </p>
   <p>
@@ -48,15 +52,20 @@ const toc = [
     information is processed in connection with FitDecoded, and is responsible for it.
   </p>
   <p>
-    We want you to understand what information the app uses, why, who helps us process it, and the choices you have.
+    <strong>In short:</strong> most of what you record in FitDecoded stays on your phone. Information leaves your
+    device only to run your account, to answer AI requests you make, and — if you turn them on — for cloud sync or a
+    Google Drive backup. <strong>We do not sell your personal information</strong>, and we do not use your health and
+    fitness information for advertising.
+  </p>
+  <p>
     If anything here is unclear, email us at
-    <a href={privacyMail('FitDecoded privacy enquiry')}>{SUPPORT_EMAIL}</a> or see <a href="#contact">section 16</a>.
+    <a href={privacyMail('FitDecoded privacy enquiry')}>{SUPPORT_EMAIL}</a> or see <a href="#contact">section 17</a>.
   </p>
 
   <h2 id="scope">2. Scope</h2>
   <p>
-    This policy applies to the FitDecoded mobile application and related services we provide, such as account
-    sign-in, transactional emails and support (together, the "Services").
+    This policy applies to the FitDecoded Android application and related services we provide, such as account
+    sign-in, cloud sync, AI features, subscriptions, transactional emails and support (together, the "Services").
   </p>
   <p>
     It does not cover the general {COMPANY.name} website, which is described in our
@@ -70,83 +79,120 @@ const toc = [
   </p>
 
   <h2 id="information-we-collect">3. Information we collect</h2>
-  <p>We collect two kinds of information: information <strong>you choose to give us</strong>, and information <strong>collected automatically</strong> when you use the app.</p>
 
-  <h3>Information you provide</h3>
-  <ul>
-    <li><strong>Account information</strong> — such as your name and email address, used to create and secure your account.</li>
-    <li><strong>Profile information</strong> — details you choose to add to your profile to personalise the app.</li>
-    <li>
-      <strong>Fitness and wellness information</strong> — workout, activity, nutrition and other wellness information you
-      choose to enter or record in the app. This information can be sensitive, and you decide what to provide.
-    </li>
-    <li><strong>Messages to us</strong> — information you include when you contact support or send feedback.</li>
-  </ul>
+  <h3>Account information</h3>
+  <p>
+    Your name and email address, and the sign-in details needed to create and secure your FitDecoded account. Your
+    date of birth or age confirmation is used during onboarding to check that you are 18 or older.
+  </p>
 
-  <h3>Information collected automatically</h3>
-  <p>Where the app collects it, this may include:</p>
+  <h3>Fitness, health and wellness information you record</h3>
+  <p>Depending on the features you use, this can include:</p>
   <ul>
-    <li><strong>App usage information</strong> — for example, which features are used and when.</li>
-    <li><strong>Device information</strong> — such as device model, operating system version and app version.</li>
-    <li><strong>Diagnostic and technical information</strong> — such as crash reports, error logs and performance data used to keep the app working.</li>
+    <li>profile details such as height, weight, goals and preferences;</li>
+    <li>workouts and activity;</li>
+    <li>meals and nutrition;</li>
+    <li>body weight history;</li>
+    <li>sleep;</li>
+    <li>medications you choose to log;</li>
+    <li>menstrual cycle information you choose to log; and</li>
+    <li>other wellness entries you add.</li>
   </ul>
   <p>
-    <span class="ph">[To be confirmed: list the specific analytics or crash-reporting tools used, if any. Remove any category above that the app does not collect.]</span>
+    Some of this is sensitive health information. You decide what to record, and you can leave any of it out.
   </p>
+
+  <h3>Photos</h3>
+  <ul>
+    <li><strong>Progress photos</strong> that you take or choose in the app. These are stored on your phone.</li>
+    <li>
+      <strong>Food photos</strong> that you take or choose for meal logging. These are stored on your phone and, when
+      you ask the app to analyse a meal, sent for AI analysis (see <a href="#ai-features">section 6</a>).
+    </li>
+  </ul>
+  <p>The app accesses your camera or photos only when you choose to add a photo.</p>
+
+  <h3>Health Connect data</h3>
+  <p>
+    If you grant permission, the app reads data from and writes data to Android Health Connect. See
+    <a href="#google-services">section 8</a>.
+  </p>
+
+  <h3>Subscription information</h3>
+  <p>
+    If you start a free trial or subscribe, we receive the status of your trial and subscription from Google Play,
+    such as the product, purchase token, and whether it is active. <strong>We never receive or store your card or
+    other payment details</strong> — payments are handled entirely by Google Play.
+  </p>
+
+  <h3>AI usage information</h3>
+  <p>Records of your AI requests, such as how many you have made, used to apply usage limits for your plan.</p>
+
+  <h3>Crash and diagnostic information</h3>
+  <p>
+    When the app crashes or hits an error, it may send a crash record to our backend containing technical details such
+    as the error, app version, device model and Android version, so we can fix problems.
+  </p>
+
+  <h3>Messages to us</h3>
+  <p>Information you include when you contact support or send feedback.</p>
 
   <h2 id="how-we-collect">4. How we collect information</h2>
   <ul>
-    <li><strong>Directly from you</strong> — when you create an account, complete your profile, enter fitness or wellness information, or contact us.</li>
-    <li><strong>Automatically</strong> — through the app and our backend services when you use FitDecoded.</li>
-    <li>
-      <strong>From connected services</strong> — only if you choose to connect one.
-      <span class="ph">[To be confirmed: list any integrations (for example, Google Health Connect or Google Sign-In) if and when they are offered. Otherwise remove this item.]</span>
-    </li>
+    <li><strong>Directly from you</strong> — when you create an account, complete onboarding, record entries, add photos or contact us.</li>
+    <li><strong>From Health Connect</strong> — only for the data types you allow in Android's Health Connect permissions.</li>
+    <li><strong>From Google Play</strong> — trial and subscription status when you purchase or start a trial.</li>
+    <li><strong>Automatically</strong> — AI usage records and crash records generated when you use the app.</li>
   </ul>
 
   <h2 id="how-we-use">5. How we use information</h2>
   <p>We use your information to:</p>
   <ul>
     <li>create, secure and manage your account, and let you sign in;</li>
-    <li>provide the app's features, including storing and displaying the fitness and wellness information you record;</li>
-    <li>generate personalised fitness insights and guidance based on the information you provide;</li>
+    <li>provide the app's features, including storing and displaying what you record;</li>
+    <li>generate AI-powered insights, meal analysis and guidance that you request;</li>
+    <li>sync your data between devices, if you turn on cloud sync;</li>
+    <li>back up and restore your data through Google Drive, if you turn it on;</li>
+    <li>manage free trials and subscriptions, and apply AI usage limits;</li>
     <li>send transactional emails, such as account verification, sign-in and password-reset messages;</li>
-    <li>respond to your support requests and feedback;</li>
-    <li>keep the Services reliable and secure, diagnose problems and prevent misuse;</li>
-    <li>improve the app, based on how features are used; and</li>
+    <li>respond to support requests and feedback;</li>
+    <li>diagnose crashes and keep the Services reliable and secure; and</li>
     <li>comply with legal obligations.</li>
   </ul>
   <p>
-    We process your personal information on the basis of your consent, which you give when you create an account and
-    choose to enter information in the app, or where applicable law otherwise permits it, for example to meet a legal
-    obligation. You can withdraw your consent at any time as described in <a href="#your-rights">section 10</a>.
-    Withdrawing consent does not affect processing already carried out, but some features may stop working.
+    We process your personal information on the basis of your consent, which you give when you create an account,
+    grant permissions and choose to record information in the app, or where applicable law otherwise permits it, for
+    example to meet a legal obligation. You can withdraw your consent at any time as described in
+    <a href="#your-rights">section 11</a>. Withdrawing consent does not affect processing already carried out, but
+    some features may stop working.
   </p>
 
   <h2 id="ai-features">6. AI-powered features</h2>
   <p>
-    FitDecoded uses artificial intelligence to generate insights, responses and recommendations. To do this, relevant
-    information you provide — such as your profile details, recorded activity, and the questions or prompts you enter
-    — may be processed by AI models to produce a result for you.
+    FitDecoded uses <strong>Google Gemini</strong> to generate fitness, workout, nutrition and wellness insights,
+    answers and meal analysis based on information you provide.
   </p>
   <ul>
     <li>
-      AI processing may be carried out by a third-party AI service provider acting on our behalf.
-      <span class="ph">[To be confirmed: name the AI provider(s) used and whether they may retain or use submitted data.]</span>
+      When you use an AI feature, the app sends your request — including the relevant information you have recorded
+      and, for meal analysis, the food photo — to our own server, which forwards it to Google's Gemini API and returns
+      the result to you.
     </li>
-    <li>We send only the information needed to generate the result you asked for.</li>
+    <li>AI requests are sent only when you use an AI feature. We send the information needed for that request.</li>
+    <li>Google processes these requests as our service provider, under Google's terms for the Gemini API.</li>
+    <li>We keep records of how many AI requests you make, to apply usage limits for your plan.</li>
     <li>AI-generated content can be incomplete or inaccurate. Please use your judgement when acting on it.</li>
   </ul>
   <p class="callout">
-    <strong>Not medical advice.</strong> FitDecoded's insights and recommendations are for general fitness and
-    wellness information only. They are not a substitute for professional medical advice, diagnosis or treatment.
-    Talk to a qualified health professional before starting a new exercise or nutrition programme, especially if you
-    have a medical condition.
+    <strong>Not medical advice.</strong> FitDecoded's AI-generated insights and recommendations are for general
+    informational purposes only. They are not a substitute for professional medical advice, diagnosis or treatment.
+    Talk to a qualified health professional before starting a new exercise, nutrition or medication routine,
+    especially if you have a medical condition, are pregnant, or take medication.
   </p>
 
   <h2 id="service-providers">7. Service providers</h2>
   <p>
-    We use trusted service providers to run FitDecoded. They process information on our behalf and only for the
+    We use the following service providers to run FitDecoded. They process information on our behalf and only for the
     purposes we specify.
   </p>
   <div class="table-wrap">
@@ -158,52 +204,104 @@ const toc = [
         <tr>
           <td><strong>Supabase</strong></td>
           <td>Authentication, database and backend services</td>
-          <td>Account information, profile information, and the fitness and wellness information you store in the app</td>
+          <td>
+            Account information; an encrypted copy of your app data if you turn on cloud sync; trial and subscription
+            records; AI usage records; crash records
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Google (Gemini API)</strong></td>
+          <td>Generating AI insights and meal analysis</td>
+          <td>The content of AI requests you make, including food photos you submit for analysis</td>
+        </tr>
+        <tr>
+          <td><strong>Google Play</strong></td>
+          <td>App distribution, free trials and subscription billing</td>
+          <td>Purchase and subscription status. Payment details stay with Google and are never shared with us.</td>
+        </tr>
+        <tr>
+          <td><strong>Google Drive</strong></td>
+          <td>Optional backup, only if you turn it on</td>
+          <td>An encrypted backup file stored in your own Google Drive (see <a href="#google-services">section 8</a>)</td>
         </tr>
         <tr>
           <td><strong>Brevo</strong></td>
           <td>Delivery of transactional emails</td>
           <td>Your email address, name and the content of the transactional email</td>
         </tr>
-        <tr>
-          <td><strong>AI service provider</strong></td>
-          <td>Generating AI-powered insights and responses</td>
-          <td>Information needed for the request you make <span class="ph">[provider to be confirmed]</span></td>
-        </tr>
-        <tr>
-          <td><strong>Google services</strong></td>
-          <td><span class="ph">[Only if integrated — e.g. Google Play distribution, Google Sign-In. Remove if not used.]</span></td>
-          <td><span class="ph">[To be confirmed]</span></td>
-        </tr>
       </tbody>
     </table>
   </div>
+  <p>Each provider handles information under its own privacy terms.</p>
+
+  <h2 id="google-services">8. Google Drive, Health Connect and Google APIs</h2>
+
+  <h3>Google Drive backup (optional)</h3>
   <p>
-    Each provider handles information under its own privacy terms. We choose providers that offer appropriate
-    safeguards for the information they process for us.
+    If you choose to turn on Google Drive backup, the app asks for permission to use a hidden, app-specific folder in
+    your Google Drive (the <code>drive.appdata</code> scope). It uses that folder only to store and restore a backup of
+    your FitDecoded data.
+  </p>
+  <ul>
+    <li>The backup is encrypted with your password before it leaves your phone.</li>
+    <li>The backup is stored in your own Google Drive account, not on our servers.</li>
+    <li>The app cannot see, open or change any of your other Google Drive files.</li>
+    <li>
+      You can stop backups at any time in the app, and remove the backup from Google Drive under
+      <em>Settings › Manage apps</em> in Drive.
+    </li>
+  </ul>
+
+  <h3>Health Connect</h3>
+  <p>
+    If you grant permission, FitDecoded reads data from and writes data to Android Health Connect, only for the data
+    types you allow on the Health Connect permission screen. You can review or withdraw these permissions at any time
+    in Android's Health Connect settings.
+  </p>
+  <p>
+    We use data from Health Connect only to provide and improve FitDecoded's fitness and wellness features for you. We
+    do not sell it, use it for advertising, or share it with third parties except as needed to provide those features,
+    to comply with the law, or with your consent.
   </p>
 
-  <h2 id="storage-security-retention">8. Data storage, security and retention</h2>
-  <h3>Storage</h3>
+  <h3>Google API Services User Data Policy</h3>
+  <p class="callout">
+    FitDecoded's use and transfer to any other app of information received from Google APIs will adhere to the
+    <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener" target="_blank">Google
+    API Services User Data Policy</a>, including the Limited Use requirements. FitDecoded's use of Health Connect data
+    adheres to the Health Connect Permissions policy, including its Limited Use requirements.
+  </p>
+
+  <h2 id="storage-security-retention">9. Data storage, security and retention</h2>
+  <h3>On your phone</h3>
   <p>
-    Your account and app information is stored using our backend provider, Supabase.
-    <span class="ph">[To be confirmed: hosting region of the Supabase project.]</span>
+    Most of your FitDecoded data — workouts, meals, weight, sleep, medications, cycle information and other entries,
+    as well as progress and food photos — is stored in the app's private storage on your phone. Uninstalling the app
+    or clearing its storage removes this local copy.
+  </p>
+  <h3>On our servers</h3>
+  <p>
+    We use Supabase to hold your account, your trial and subscription records, AI usage records and crash records.
+    If you turn on <strong>cloud sync</strong>, an encrypted copy of your app data is also stored with Supabase so you
+    can restore it or use it on another device. Cloud sync is off unless you turn it on.
   </p>
   <h3>Security</h3>
   <p>
-    We take reasonable technical and organisational measures to protect your information, such as limiting access to
-    people and systems that need it. However, no method of transmission or storage is completely secure, and we cannot
-    guarantee absolute security.
+    We take reasonable technical and organisational measures to protect your information, including encrypting cloud
+    sync and Google Drive backups and limiting access to people and systems that need it. However, no method of
+    transmission or storage is completely secure, and we cannot guarantee absolute security.
   </p>
   <h3>Retention</h3>
   <p>
-    We keep your information for as long as your account is active, or as long as needed to provide the Services.
-    When you delete your account, we delete or anonymise your personal information within
-    <span class="ph">[retention period — to be confirmed, e.g. 30 days]</span>, except where we must keep some
-    information longer to meet legal obligations, resolve disputes or prevent fraud.
+    We keep your information on our servers while your account is active. When you delete your account, your account
+    and the cloud data linked to it are deleted from our systems. Copies may remain for a limited time in our service
+    providers' routine backups until those backups expire, and we may keep limited records where the law requires us
+    to, for example records of transactions. Data stored only on your phone or in your own Google Drive stays under
+    your control.
   </p>
 
-  <h2 id="sharing">9. Information sharing and disclosure</h2>
+  <h2 id="sharing">10. Information sharing and disclosure</h2>
+  <p><strong>We do not sell your personal information</strong>, and we do not share it for advertising.</p>
   <p>We share personal information only in the following situations:</p>
   <ul>
     <li><strong>Service providers</strong> — with the providers described in <a href="#service-providers">section 7</a>, so they can operate the Services for us.</li>
@@ -213,13 +311,13 @@ const toc = [
     <li><strong>With your consent</strong> — in any other case where you have asked us to, or agreed.</li>
   </ul>
 
-  <h2 id="your-rights">10. Your rights</h2>
+  <h2 id="your-rights">11. Your rights</h2>
   <p>Subject to applicable law, including Indian data protection law, you have the right to:</p>
   <ul>
     <li><strong>Access</strong> — ask for a summary of the personal information we hold about you and how we process it, and the service providers we have shared it with;</li>
     <li><strong>Correct and update</strong> — ask us to correct, complete or update information that is inaccurate, incomplete or out of date;</li>
-    <li><strong>Erase</strong> — ask us to delete your account and personal information (see <a href="#account-deletion">section 11</a>);</li>
-    <li><strong>Withdraw consent</strong> — at any time, as easily as you gave it, for example by deleting certain wellness information or your account;</li>
+    <li><strong>Erase</strong> — delete your account and personal information (see <a href="#account-deletion">section 12</a>);</li>
+    <li><strong>Withdraw consent</strong> — at any time, as easily as you gave it, for example by turning off cloud sync or Drive backup, revoking Health Connect permissions, or deleting your account;</li>
     <li><strong>Grievance redressal</strong> — raise a complaint with us about how we handle your information, and have it addressed;</li>
     <li><strong>Nominate</strong> — nominate another person to exercise your rights if you die or become unable to do so, where applicable law provides this right.</li>
   </ul>
@@ -228,62 +326,63 @@ const toc = [
     restrict certain processing, or to receive a copy of your information in a portable format.
   </p>
   <p>
-    You can update much of your information directly in the app. To make any other request, email
-    <a href={privacyMail('FitDecoded privacy request')}>{SUPPORT_EMAIL}</a>. We may need to verify your identity before acting on a request, and we will
-    respond within the time required by applicable law.
+    You can view and edit most of your information directly in the app. To make any other request, email
+    <a href={privacyMail('FitDecoded privacy request')}>{SUPPORT_EMAIL}</a>. We may need to verify your identity
+    before acting on a request, and we will respond within the time required by applicable law.
   </p>
 
-  <h2 id="account-deletion">11. Account and data deletion</h2>
-  <p>You can ask us to delete your FitDecoded account and associated personal information at any time.</p>
+  <h2 id="account-deletion">12. Account and data deletion</h2>
+  <p>You can delete your FitDecoded account and its data at any time.</p>
   <ul>
     <li>
-      <strong>In the app:</strong> <span class="ph">[To be confirmed: describe the in-app path, e.g. Settings → Account → Delete account. Remove if not available.]</span>
+      <strong>In the app:</strong> open the <em>Account</em> screen and tap <em>Delete account</em>. This deletes your
+      account and the cloud data linked to it from our servers.
     </li>
     <li>
-      <strong>By email:</strong> send a request to <a href={privacyMail('FitDecoded account deletion request')}>{SUPPORT_EMAIL}</a>
-      with the subject "FitDecoded account deletion request", from the email address linked to your account.
+      <strong>By email:</strong> if you no longer have the app, send a request to
+      <a href={privacyMail('FitDecoded account deletion request')}>{SUPPORT_EMAIL}</a> with the subject "FitDecoded
+      account deletion request", from the email address linked to your account. We will verify the request and delete
+      your account and cloud data.
     </li>
   </ul>
   <p>
-    Once we have verified the request, we delete your account and personal information as described in
-    <a href="#storage-security-retention">section 8</a>. Deletion is permanent and cannot be undone. You do not need to
-    have the app installed to request deletion.
+    Deletion is permanent and cannot be undone. Data stored only on your phone is removed when you uninstall the app.
+    A Google Drive backup is stored in your own Drive; you can delete it under <em>Settings › Manage apps</em> in Google
+    Drive. Cancelling a subscription is done separately in Google Play.
   </p>
 
-  <h2 id="children">12. Children's privacy and age restrictions</h2>
+  <h2 id="children">13. Children's privacy and age restrictions</h2>
   <p>
-    FitDecoded is not intended for children. You must be at least
-    <span class="ph">[minimum age — to be confirmed. Under India's Digital Personal Data Protection Act, 2023 anyone under 18 is a child, and their data may only be processed with verifiable parental consent.]</span>
-    to use the app. We do not knowingly collect personal information from children below this age. If you believe a
-    child has given us personal information, please contact us and we will delete it.
+    FitDecoded is intended for adults. <strong>You must be 18 or older to use the app</strong>, and age is checked
+    during onboarding. We do not knowingly collect personal information from anyone under 18. If you believe someone
+    under 18 has given us personal information, please contact us and we will delete it.
   </p>
 
-  <h2 id="international">13. International data processing</h2>
+  <h2 id="international">14. International data processing</h2>
   <p>
-    Our service providers may process and store information in countries other than the one where you live. Those
-    countries may have data protection laws that differ from yours. Where required, we rely on appropriate safeguards
-    offered by our providers for these transfers.
+    Our service providers, including Supabase and Google, may process and store information in countries other than
+    India or the one where you live. Those countries may have data protection laws that differ from yours. Where
+    required, we rely on appropriate safeguards offered by our providers for these transfers.
   </p>
 
-  <h2 id="cookies">14. Cookies and tracking</h2>
+  <h2 id="cookies">15. Cookies and tracking</h2>
   <p>
-    <strong>In the app:</strong> FitDecoded may store small amounts of information on your device — such as a sign-in
-    session token — so you stay signed in and the app works correctly.
-    <span class="ph">[To be confirmed: state whether the app uses any advertising or analytics tracking. If none, say so here.]</span>
+    <strong>In the app:</strong> FitDecoded does not use cookies. It stores your data and a sign-in session on your
+    phone so the app works and you stay signed in. We do not sell your data or use it for advertising.
   </p>
   <p>
     <strong>On our website:</strong> the {COMPANY.name} website does not currently set cookies or use analytics or
     advertising trackers. See our <a href="/cookies">cookie policy</a> for details.
   </p>
 
-  <h2 id="changes">15. Changes to this Privacy Policy</h2>
+  <h2 id="changes">16. Changes to this Privacy Policy</h2>
   <p>
     We may update this policy as FitDecoded changes or as legal requirements change. We will update the "Last updated"
     date at the top of this page, and for significant changes we will notify you through the app or by email before
     they take effect.
   </p>
 
-  <h2 id="contact">16. Contact us</h2>
+  <h2 id="contact">17. Contact us</h2>
   <p>For privacy questions, data requests or complaints about FitDecoded, contact our privacy team:</p>
   <div class="contact-card">
     <p class="contact-card-label">Privacy and data protection</p>
@@ -297,7 +396,7 @@ const toc = [
   </div>
   <h3>Grievance officer</h3>
   <p>
-    Name: <span class="ph">[Grievance officer name — to be confirmed]</span><br />
+    Name: {GRIEVANCE_OFFICER}<br />
     Email: <a href={privacyMail('FitDecoded grievance')}>{SUPPORT_EMAIL}</a><br />
     {COMPANY.name}<br />
     Address: <span class="ph">[Registered business address — to be confirmed]</span>
