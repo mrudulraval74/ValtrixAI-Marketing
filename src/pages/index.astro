@@ -9,7 +9,7 @@ import type { IconName } from '../components/Icon.astro';
 
 const capabilities: { icon: IconName; title: string; desc: string }[] = [
   { icon: 'spark', title: 'Applied AI', desc: 'AI where it measurably helps — reasoning over requirements, generating tests, or turning personal data into useful guidance.' },
-  { icon: 'check', title: 'Quality engineering', desc: 'Test design, automation, API, data, performance and security testing — the discipline behind Valtrix.' },
+  { icon: 'check', title: 'Quality engineering', desc: 'Test design, automation, API, data, performance and security testing — the discipline behind VERIQON ONE.' },
   { icon: 'layers', title: 'Enterprise platforms', desc: 'Software built for teams, with access control, review gates and traceability designed in.' },
   { icon: 'phone', title: 'Mobile applications', desc: 'Consumer apps designed mobile-first, starting with FitDecoded on Android.' },
   { icon: 'database', title: 'Data & insights', desc: 'Turning raw data — from test runs or daily activity — into clear, actionable information.' },
@@ -26,13 +26,13 @@ const principles = [
 
 <Layout
   title={`${COMPANY.name} — Engineering Trust Through Intelligence`}
-  description="VERIQON TECHNOLOGIES is a technology company that builds and owns intelligent software products: Valtrix, an enterprise quality engineering platform, and FitDecoded, an AI-powered fitness and wellness app."
+  description="VERIQON TECHNOLOGIES is a technology company that builds and owns intelligent software products: VERIQON ONE, an enterprise quality engineering platform, and FitDecoded, an AI-powered fitness and wellness app."
 >
   <!-- Hero -->
   <section class="hero">
     <div class="container">
       <div class="hero-top">
-        <h1 class="display hero-title">Engineering trust through intelligence.</h1>
+        <h1 class="display hero-title">Engineering trust through <span class="hl">intelligence.</span></h1>
         <div class="hero-side">
           <p class="lead">
             {COMPANY.name} builds and owns software products — from an enterprise quality engineering platform to
@@ -68,7 +68,7 @@ const principles = [
           predictably, respects its users and keeps getting better.
         </p>
         <p class="card-text vision-body">
-          We develop our products in-house. Valtrix helps engineering organisations verify the software they ship.
+          We develop our products in-house. VERIQON ONE helps engineering organisations verify the software they ship.
           FitDecoded helps individuals make sense of their own fitness. Each product is independent, with its own
           identity, while sharing the company's engineering principles and its commitment to responsible AI.
         </p>
@@ -140,7 +140,7 @@ const principles = [
 
   <CtaSection
     title="Let's talk about what you're building."
-    subtitle="Whether you're evaluating Valtrix, following FitDecoded, or exploring a partnership, we'd like to hear from you."
+    subtitle="Whether you're evaluating VERIQON ONE, following FitDecoded, or exploring a partnership, we'd like to hear from you."
     primaryCtaText="Contact us"
     primaryCtaHref="/contact"
     secondaryCtaText="View products"
@@ -151,6 +151,15 @@ const principles = [
 <style>
   .hero {
     padding: clamp(48px, 7vw, 104px) 0 clamp(64px, 8vw, 112px);
+    background:
+      radial-gradient(760px 460px at 92% 0%, rgba(8, 197, 232, 0.2), transparent 70%),
+      radial-gradient(680px 480px at 0% 10%, rgba(8, 119, 232, 0.16), transparent 70%),
+      radial-gradient(600px 360px at 85% 100%, rgba(196, 241, 75, 0.14), transparent 70%),
+      linear-gradient(180deg, #EAF3FD 0%, #F6FAFE 60%, #FFFFFF 100%);
+  }
+
+  .hl {
+    color: var(--royal-blue);
   }
 
   .hero-top {
@@ -225,9 +234,9 @@ const principles = [
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background: #FFFFFF;
-    border: 1px solid var(--border-light);
-    color: var(--royal-blue);
+    background: linear-gradient(135deg, var(--royal-blue), var(--cyan));
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px -10px rgba(8, 119, 232, 0.7);
     margin-bottom: 20px;
   }
 

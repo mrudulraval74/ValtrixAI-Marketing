@@ -12,23 +12,11 @@ const isFit = product.id === 'fitdecoded';
 ---
 
 <article class={`product-card pc-${product.id}`}>
-  <div class="pc-art" aria-hidden="true">
+  <div class="pc-art">
     {isFit ? (
-      <svg viewBox="0 0 200 120" fill="none">
-        <circle cx="150" cy="60" r="44" stroke="#0E1A14" stroke-opacity="0.08" stroke-width="12" />
-        <circle cx="150" cy="60" r="44" stroke="#0E1A14" stroke-width="12" stroke-linecap="round" stroke-dasharray="200 277" transform="rotate(-90 150 60)" />
-        <circle cx="150" cy="60" r="26" stroke="#0E1A14" stroke-opacity="0.08" stroke-width="10" />
-        <circle cx="150" cy="60" r="26" stroke="#2E7D4F" stroke-width="10" stroke-linecap="round" stroke-dasharray="100 164" transform="rotate(-90 150 60)" />
-      </svg>
+      <img src="/brand/fitdecoded/fitdecoded-banner.webp" alt="FitDecoded — Understand your body. Train smarter." width="1800" height="600" loading="lazy" />
     ) : (
-      <svg viewBox="0 0 200 120" fill="none">
-        <rect x="70" y="14" width="120" height="92" rx="10" stroke="#FFFFFF" stroke-opacity="0.18" />
-        <path d="M70 32h120" stroke="#FFFFFF" stroke-opacity="0.18" />
-        <circle cx="80" cy="23" r="2.5" fill="#FFFFFF" fill-opacity="0.35" />
-        <circle cx="89" cy="23" r="2.5" fill="#FFFFFF" fill-opacity="0.35" />
-        <path d="M84 86l22-22 16 13 22-26 26 18" stroke="#08C5E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="84" y="44" width="40" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.2" />
-      </svg>
+      <img src="/brand/veriqon-one/veriqon-one-lockup.webp" alt="VERIQON ONE — Enterprise Quality Engineering Platform" width="1400" height="635" loading="lazy" />
     )}
   </div>
 
@@ -68,29 +56,36 @@ const isFit = product.id === 'fitdecoded';
   }
 
   .pc-valtrix {
-    background: #061B36;
+    background: linear-gradient(170deg, #00143A 0%, #01234A 100%);
     color: #FFFFFF;
+    box-shadow: 0 30px 60px -40px rgba(8, 119, 232, 0.6);
   }
 
   .pc-fitdecoded {
-    background: #E9F6C4;
-    color: var(--fit-ink);
+    background: linear-gradient(170deg, #0B110D 0%, #040604 100%);
+    color: #FFFFFF;
+    box-shadow: 0 30px 60px -40px rgba(196, 241, 75, 0.45);
   }
 
   .pc-art {
-    height: clamp(120px, 14vw, 170px);
-    padding: 24px 28px 0;
-    display: flex;
-    justify-content: flex-end;
+    aspect-ratio: 2.4 / 1;
+    overflow: hidden;
   }
 
-  .pc-art svg {
+  .pc-art img {
+    display: block;
+    width: 100%;
     height: 100%;
-    width: auto;
+    object-fit: cover;
+  }
+
+  .pc-valtrix .pc-art img {
+    object-fit: contain;
+    padding: 18px 24px 0;
   }
 
   .pc-body {
-    padding: 8px clamp(28px, 3.5vw, 40px) clamp(28px, 3.5vw, 40px);
+    padding: 24px clamp(28px, 3.5vw, 40px) clamp(28px, 3.5vw, 40px);
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -102,7 +97,7 @@ const isFit = product.id === 'fitdecoded';
   }
 
   .pc-valtrix .pc-category { color: var(--cyan); }
-  .pc-fitdecoded .pc-category { color: var(--fit-green); }
+  .pc-fitdecoded .pc-category { color: #C4F14B; }
 
   .pc-name {
     margin-top: 6px;
@@ -121,7 +116,7 @@ const isFit = product.id === 'fitdecoded';
   }
 
   .pc-valtrix .pc-summary { color: #B9C6D6; }
-  .pc-fitdecoded .pc-summary { color: #2C3A31; }
+  .pc-fitdecoded .pc-summary { color: #B8C4BC; }
 
   .pc-points {
     list-style: none;
@@ -136,7 +131,7 @@ const isFit = product.id === 'fitdecoded';
   }
 
   .pc-valtrix .pc-points li { border-color: rgba(255, 255, 255, 0.12); color: #E8EEF5; }
-  .pc-fitdecoded .pc-points li { border-color: rgba(14, 26, 20, 0.14); }
+  .pc-fitdecoded .pc-points li { border-color: rgba(196, 241, 75, 0.18); color: #E8F0EA; }
 
   .pc-foot {
     margin-top: auto;
@@ -153,7 +148,7 @@ const isFit = product.id === 'fitdecoded';
   }
 
   .pc-valtrix .pc-meta { color: #8FA0B5; }
-  .pc-fitdecoded .pc-meta { color: #45584B; }
+  .pc-fitdecoded .pc-meta { color: #8A9A8F; }
 
   .pc-cta {
     display: inline-flex;
@@ -178,8 +173,8 @@ const isFit = product.id === 'fitdecoded';
   }
 
   .pc-fitdecoded .pc-cta {
-    background: var(--fit-ink);
-    color: #FFFFFF;
+    background: #C4F14B;
+    color: #0B110D;
   }
 
   .pc-cta svg {

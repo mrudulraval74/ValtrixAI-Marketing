@@ -17,7 +17,7 @@ export const COMPANY = {
   shortName: 'VERIQON',
   tagline: 'Engineering Trust Through Intelligence.',
   description:
-    'VERIQON TECHNOLOGIES is a technology company that builds and owns software products — including Valtrix, an enterprise quality engineering platform, and FitDecoded, an AI-powered fitness and wellness app.',
+    'VERIQON TECHNOLOGIES is a technology company that builds and owns software products — including VERIQON ONE, an enterprise quality engineering platform, and FitDecoded, an AI-powered fitness and wellness app.',
 } as const;
 
 /** General company enquiries. Website enquiries are routed here with a topic-specific subject line. */
@@ -31,8 +31,6 @@ export type ProductId = 'valtrix' | 'fitdecoded';
 export interface Product {
   id: ProductId;
   name: string;
-  /** Alternate name the product is also known by. */
-  alias?: string;
   category: string;
   summary: string;
   href: string;
@@ -43,12 +41,11 @@ export interface Product {
 export const PRODUCTS: Record<ProductId, Product> = {
   valtrix: {
     id: 'valtrix',
-    name: 'Valtrix',
-    alias: 'VERIQON ONE',
+    name: 'VERIQON ONE',
     category: 'Enterprise Quality Engineering Platform',
     summary:
       'An AI-powered quality engineering platform that brings requirements, test design, automation, API, data, performance and security testing together in one governed workspace.',
-    href: '/products/valtrix',
+    href: '/products/veriqon-one',
     platform: 'Web · Cloud · Private deployment',
     status: 'Available for demonstration',
   },

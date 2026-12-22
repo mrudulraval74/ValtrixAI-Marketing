@@ -15,8 +15,8 @@ const site = (Astro.site?.href ?? 'https://veriqontechnologies.in/').replace(/\/
 const deeperLinks = [
   { title: 'Platform architecture', href: '/platform', desc: 'The four-tier quality fabric in detail.' },
   { title: 'All testing studios', href: '/ai-studios', desc: 'Capabilities of each specialist studio.' },
-  { title: 'Solutions', href: '/solutions', desc: 'Common quality challenges and how Valtrix addresses them.' },
-  { title: 'Industries', href: '/industries', desc: 'How Valtrix applies across sectors.' },
+  { title: 'Solutions', href: '/solutions', desc: 'Common quality challenges and how VERIQON ONE addresses them.' },
+  { title: 'Industries', href: '/industries', desc: 'How VERIQON ONE applies across sectors.' },
   { title: 'Enterprise architecture', href: '/enterprise', desc: 'Deployment, identity and access control.' },
   { title: 'Resources & FAQ', href: '/resources', desc: 'Technical topics and frequently asked questions.' },
 ];
@@ -24,13 +24,12 @@ const deeperLinks = [
 const jsonLd = [
   {
     '@type': 'SoftwareApplication',
-    '@id': `${site}/products/valtrix/#software`,
+    '@id': `${site}/products/veriqon-one/#software`,
     name: product.name,
-    alternateName: product.alias,
     applicationCategory: 'BusinessApplication',
     applicationSubCategory: product.category,
     operatingSystem: 'Web',
-    url: `${site}/products/valtrix/`,
+    url: `${site}/products/veriqon-one/`,
     description: product.summary,
     publisher: { '@id': `${site}/#organization` },
   },
@@ -39,15 +38,15 @@ const jsonLd = [
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
       { '@type': 'ListItem', position: 2, name: 'Products', item: `${site}/products/` },
-      { '@type': 'ListItem', position: 3, name: product.name, item: `${site}/products/valtrix/` },
+      { '@type': 'ListItem', position: 3, name: product.name, item: `${site}/products/veriqon-one/` },
     ],
   },
 ];
 ---
 
 <Layout
-  title="Valtrix — Enterprise Quality Engineering Platform"
-  description="Valtrix (VERIQON ONE) by VERIQON TECHNOLOGIES is an AI-powered enterprise quality engineering platform with AI, automation, API, ETL/data, performance, security and manual testing studios."
+  title="VERIQON ONE — Enterprise Quality Engineering Platform"
+  description="VERIQON ONE by VERIQON TECHNOLOGIES is an AI-powered enterprise quality engineering platform with AI, automation, API, ETL/data, performance, security and manual testing studios."
   jsonLd={jsonLd}
 >
   <!-- Hero -->
@@ -56,11 +55,11 @@ const jsonLd = [
       <Breadcrumbs items={[{ label: 'Products', href: '/products' }, { label: product.name }]} />
       <div class="vx-hero-grid">
         <div>
-          <p class="vx-kicker"><span class="vx-mark" aria-hidden="true"></span>{product.category}</p>
-          <h1 class="vx-title">Valtrix</h1>
+          <p class="vx-kicker"><img src="/brand/veriqon-one/veriqon-one-mark.webp" alt="" width="40" height="22" class="vx-mark" />{product.category}</p>
+          <h1 class="vx-title">VERIQON ONE</h1>
           <p class="vx-tagline">Quality, engineered from requirement to release.</p>
           <p class="vx-lead">
-            Valtrix — also known as <strong>VERIQON ONE</strong> — is a unified quality engineering platform that
+            <strong>VERIQON ONE</strong> is a unified quality engineering platform that
             connects requirements, test design, self-healing automation, API and data validation, performance and
             security testing in one governed workspace.
           </p>
@@ -70,11 +69,21 @@ const jsonLd = [
           </div>
           <p class="vx-by">A product of {COMPANY.name}</p>
         </div>
-        <ul class="vx-facts" aria-label="Valtrix at a glance">
-          <li><span>7</span>specialist testing studios</li>
-          <li><span>1</span>governed workspace from requirement to defect</li>
-          <li><span>AI</span>assisted design, with human review gates</li>
-        </ul>
+        <div class="vx-brand">
+          <img
+            src="/brand/veriqon-one/veriqon-one-lockup.webp"
+            alt="VERIQON ONE logo — Enterprise Quality Engineering Platform"
+            width="1400"
+            height="635"
+            class="vx-lockup"
+            fetchpriority="high"
+          />
+          <ul class="vx-facts" aria-label="VERIQON ONE at a glance">
+            <li><span>7</span>specialist testing studios</li>
+            <li><span>1</span>governed workspace</li>
+            <li><span>AI</span>assisted, human-reviewed</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -93,7 +102,7 @@ const jsonLd = [
       <SectionHeader
         eyebrow="Platform capabilities"
         title="Everything quality engineering needs, in one place"
-        lead="Valtrix replaces disconnected tools with a single platform that keeps requirements, tests, runs and defects linked."
+        lead="VERIQON ONE replaces disconnected tools with a single platform that keeps requirements, tests, runs and defects linked."
       />
       <div class="grid-3">
         {coreCapabilities.map((c) => (
@@ -181,7 +190,7 @@ const jsonLd = [
             <h3 class="card-title">{s.title}</h3>
             <p class="sol-label">The challenge</p>
             <p class="card-text">{s.problem}</p>
-            <p class="sol-label">With Valtrix</p>
+            <p class="sol-label">With VERIQON ONE</p>
             <p class="card-text">{s.solution}</p>
           </div>
         ))}
@@ -218,7 +227,7 @@ const jsonLd = [
   <!-- Explore further -->
   <section class="section">
     <div class="container">
-      <SectionHeader eyebrow="Go deeper" title="Explore Valtrix in detail" />
+      <SectionHeader eyebrow="Go deeper" title="Explore VERIQON ONE in detail" />
       <div class="grid-3">
         {deeperLinks.map((l) => (
           <a href={l.href} class="card link-card">
@@ -232,8 +241,8 @@ const jsonLd = [
   </section>
 
   <CtaSection
-    eyebrow="Valtrix demo"
-    title="See Valtrix on your own quality workflow"
+    eyebrow="VERIQON ONE demo"
+    title="See VERIQON ONE on your own quality workflow"
     subtitle="Request a walkthrough with the VERIQON TECHNOLOGIES team, focused on the studios that matter to you."
     primaryCtaText="Request a demo"
     primaryCtaHref="/request-demo"
@@ -248,14 +257,17 @@ const jsonLd = [
     overflow: hidden;
     color: #FFFFFF;
     padding: clamp(32px, 5vw, 56px) 0 clamp(120px, 14vw, 180px);
-    background: radial-gradient(900px 480px at 85% -10%, rgba(8, 119, 232, 0.28), transparent 65%), #061B36;
+    background:
+      radial-gradient(900px 520px at 78% 30%, rgba(8, 197, 232, 0.22), transparent 65%),
+      radial-gradient(700px 500px at 0% 100%, rgba(8, 119, 232, 0.25), transparent 70%),
+      linear-gradient(160deg, #00102F 0%, #01234A 100%);
   }
 
   .vx-hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
-    gap: clamp(32px, 6vw, 80px);
-    align-items: end;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
   }
 
   .vx-kicker {
@@ -268,11 +280,14 @@ const jsonLd = [
   }
 
   .vx-mark {
-    width: 10px;
-    height: 10px;
-    transform: rotate(45deg);
-    background: var(--cyan);
-    border-radius: 2px;
+    width: 40px;
+    height: auto;
+  }
+
+  .vx-lockup {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .vx-title {
@@ -317,7 +332,9 @@ const jsonLd = [
   .vx-facts {
     list-style: none;
     display: grid;
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 8px;
   }
 
   .vx-facts li {
@@ -331,7 +348,7 @@ const jsonLd = [
 
   .vx-facts span {
     display: block;
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 600;
     color: var(--cyan);
     letter-spacing: -0.02em;

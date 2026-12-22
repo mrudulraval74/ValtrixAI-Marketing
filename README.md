@@ -1,18 +1,18 @@
 # VERIQON TECHNOLOGIES — Official Website
 > **Engineering Trust Through Intelligence.**
 
-Corporate website for **VERIQON TECHNOLOGIES**, a multi-product technology company, and its products **Valtrix** and **FitDecoded**. Built with **Astro 5**, **TypeScript** and static site generation, hosted on **Render**.
+Corporate website for **VERIQON TECHNOLOGIES**, a multi-product technology company, and its products **VERIQON ONE** and **FitDecoded**. Built with **Astro 5**, **TypeScript** and static site generation, hosted on **Render**.
 
 ---
 
 ## Brand Architecture
 
 - **Parent company:** VERIQON TECHNOLOGIES — *Engineering Trust Through Intelligence.*
-- **Valtrix** (also known as **VERIQON ONE**) — Enterprise Quality Engineering Platform. `/products/valtrix`
+- **VERIQON ONE** (formerly Valtrix) — Enterprise Quality Engineering Platform. `/products/veriqon-one`
 - **FitDecoded** — AI-powered fitness & wellness app, Android first. `/products/fitdecoded`
 
 Editable settings (domain, contact email, product names, Google Play URL) live in `src/data/site.ts`.
-Valtrix studio, architecture, solution and security copy lives in `src/data/valtrix.ts`.
+VERIQON ONE studio, architecture, solution and security copy lives in `src/data/valtrix.ts`.
 
 ### Before launch — placeholders to confirm
 - `CONTACT_EMAIL` in `src/data/site.ts` (currently `contact@veriqontechnologies.in`).
@@ -42,12 +42,12 @@ The visual system is engineered around a premium, light-first enterprise design 
 |---|---|
 | `/` | Corporate homepage |
 | `/products` | Product portfolio |
-| `/products/valtrix` | Valtrix product page |
+| `/products/veriqon-one` | VERIQON ONE product page |
 | `/products/fitdecoded` | FitDecoded product page |
 | `/about`, `/contact` | Company pages |
 | `/privacy`, `/terms`, `/cookies` | Legal |
-| `/platform`, `/ai-studios`, `/studios/*`, `/solutions`, `/industries`, `/enterprise`, `/security`, `/pricing`, `/resources`, `/features`, `/request-demo` | Valtrix detail pages |
-| `/valtrix`, `/veriqon-one`, `/fitdecoded`, `/studios/ai-end-to-end` | Redirects |
+| `/platform`, `/ai-studios`, `/studios/*`, `/solutions`, `/industries`, `/enterprise`, `/security`, `/pricing`, `/resources`, `/features`, `/request-demo` | VERIQON ONE detail pages |
+| `/valtrix`, `/products/valtrix`, `/veriqon-one`, `/fitdecoded`, `/studios/ai-end-to-end` | Redirects |
 
 The contact and demo forms have no backend: they validate input and open the visitor's email app with the message pre-filled (see `src/components/ContactForm.astro`).
 
@@ -115,4 +115,4 @@ The site is configured for zero-configuration static deployment on Render:
 
 ---
 
-&copy; 2026 VERIQON TECHNOLOGIES. All rights reserved. Valtrix and FitDecoded are products of VERIQON TECHNOLOGIES.
+&copy; 2026 VERIQON TECHNOLOGIES. All rights reserved. VERIQON ONE and FitDecoded are products of VERIQON TECHNOLOGIES.

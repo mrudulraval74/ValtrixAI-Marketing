@@ -1,5 +1,5 @@
 /**
- * Valtrix (VERIQON ONE) product content.
+ * VERIQON ONE product content.
  * Source of truth for studio and platform copy, shared by the product page,
  * the studios overview and navigation. Text is carried over from the
  * original site pages.

@@ -17,8 +17,10 @@ export default defineConfig({
   ],
   // Short product URLs that point to the canonical product pages.
   redirects: {
-    '/valtrix': '/products/valtrix',
-    '/veriqon-one': '/products/valtrix',
+    '/veriqon-one': '/products/veriqon-one',
+    // Valtrix was renamed VERIQON ONE; keep old links working.
+    '/valtrix': '/products/veriqon-one',
+    '/products/valtrix': '/products/veriqon-one',
     '/fitdecoded': '/products/fitdecoded',
     // Was an exact duplicate of the AI Studio page.
     '/studios/ai-end-to-end': '/studios/ai-studio',
