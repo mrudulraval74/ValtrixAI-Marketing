@@ -34,8 +34,8 @@ const toc = [
   seoTitle="Privacy Policy | FitDecoded - VERIQON TECHNOLOGIES"
   eyebrow="FitDecoded · Legal"
   description="Read how FitDecoded, the AI-powered fitness and wellness app by VERIQON TECHNOLOGIES, collects, uses, shares and protects your personal information, and how to access, correct or delete it."
-  effective="21 December 2026"
-  updated="21 December 2026"
+  effective="22 December 2026"
+  updated="22 December 2026"
   toc={toc}
 >
   <h2 id="introduction">1. Introduction</h2>
@@ -123,13 +123,49 @@ const toc = [
   </p>
 
   <h3>AI usage information</h3>
-  <p>Records of your AI requests, such as how many you have made, used to apply usage limits for your plan.</p>
-
-  <h3>Crash and diagnostic information</h3>
   <p>
-    When the app crashes or hits an error, it may send a crash record containing technical details such as the error,
-    app version, device model and Android version, so we can fix problems. Crash records go only to our own backend
-    (Supabase). FitDecoded does not include any third-party analytics, crash-reporting or advertising SDKs.
+    A usage record for each AI request: the install ID, your account ID if you're signed in, the feature, model, token
+    count, cost estimate and time, used to apply usage limits for your plan. Your photo, question and health summary
+    are not stored (see <a href="#ai-features">section 6</a>).
+  </p>
+
+  <h3>Service information the app sends to run FitDecoded</h3>
+  <p>When the app opens, it sends our server (Supabase) a small status message with:</p>
+  <ul>
+    <li>a <strong>random install ID</strong> created by the app (not your advertising ID or IMEI; reinstalling makes a new one);</li>
+    <li>a <strong>one-way hash of Android's app-specific device ID</strong>, only so the free trial can be used once per phone (the ID itself never leaves your phone);</li>
+    <li>the app version, phone model, Android version and language;</li>
+    <li>whether you have FITDECODED Pro, your plan and purchase records (order ID, plan and price; never card or UPI details);</li>
+    <li>your account email, only if you're signed in;</li>
+    <li>a <strong>salted one-way hash of your network (IP) address</strong> when a free trial starts or an AI request is made, only to stop one network from claiming many trials or overusing AI (cleared after 7 days; the raw address isn't stored); and</li>
+    <li>the gym you're linked to, only if you enter a gym referral code. The gym sees how many members joined with its code, never your health data.</li>
+  </ul>
+  <p>No health, nutrition, workout, body or Health Connect data is part of these messages.</p>
+
+  <h3>Optional usage analytics</h3>
+  <p>
+    Off unless you turn on <em>Settings › Privacy &amp; Data › Share usage analytics</em>. If you do, the app sends, with
+    the install ID and app version, how many times a day each feature's page was opened and how many times something
+    was logged with one tap. Only the feature name, date and those two counts are sent, never amounts, foods, weights,
+    doses or other health data.
+  </p>
+
+  <h3>Consent records</h3>
+  <p>
+    Each time you agree to or withdraw this policy, health-data processing on your phone, cloud AI, online barcode
+    lookups or usage analytics, our server keeps a record with the install ID, your account ID if you're signed in,
+    the choice, the policy version, app version, language and time. It never contains the health data the consent
+    covers.
+  </p>
+
+  <h3>Crash reports and issue reports</h3>
+  <p>
+    If the app crashes, the technical details (app version, phone model, Android version and the error) are saved on
+    your phone. Nothing is sent unless you choose <strong>Send report</strong>; the report then goes to our own backend
+    (Supabase) and contains no health data, name or email. You can also report an app issue from the bug icon in a
+    page's top bar: the page, issue type, your description, app version, phone model, Android version, language and
+    install ID are sent when you tap <strong>Send report</strong>. FitDecoded does not include any third-party
+    analytics, crash-reporting or advertising SDKs.
   </p>
 
   <h3>Messages to us</h3>
@@ -140,7 +176,8 @@ const toc = [
     <li><strong>Directly from you</strong> — when you create an account, complete onboarding, record entries, add photos or contact us.</li>
     <li><strong>From Health Connect</strong> — only for the data types you allow in Android's Health Connect permissions.</li>
     <li><strong>From Google Play</strong> — trial and subscription status when you purchase or start a trial.</li>
-    <li><strong>Automatically</strong> — AI usage records and crash records generated when you use the app.</li>
+    <li><strong>Automatically</strong> — the service status message and AI usage records described above, generated when you use the app.</li>
+    <li><strong>When you choose to send them</strong> — crash reports, issue reports and reported AI answers.</li>
   </ul>
 
   <h2 id="how-we-use">5. How we use information</h2>
@@ -167,18 +204,43 @@ const toc = [
 
   <h2 id="ai-features">6. AI-powered features</h2>
   <p>
-    FitDecoded uses <strong>Google Gemini</strong> to generate fitness, workout, nutrition and wellness insights,
-    answers and meal analysis based on information you provide.
+    FitDecoded uses <strong>Google Gemini</strong> for its optional cloud AI features: meal-photo and typed-food
+    nutrition estimates, AI recipes, AI workout plans, body-photo analysis, reading lab reports and medicine or
+    supplement labels, and coach chat answers. Barcode scanning, nutrition-label reading and scale reading run on
+    your phone and are not sent anywhere.
   </p>
   <ul>
     <li>
-      When you use an AI feature, the app sends your request — including the relevant information you have recorded
-      and, for meal analysis, the food photo — to our own server, which forwards it to Google's Gemini API and returns
-      the result to you.
+      Cloud AI is <strong>off by default</strong>. Nothing is sent until you give explicit consent (the first time you
+      use an AI feature, or in <em>Settings › AI features</em>, where you can also withdraw it), and then only when you
+      tap Analyse, Scan, Generate or Ask. Body-photo analysis asks for confirmation every time.
     </li>
-    <li>AI requests are sent only when you use an AI feature. We send the information needed for that request.</li>
-    <li>Google processes these requests as our service provider, under Google's terms for the Gemini API.</li>
-    <li>We keep records of how many AI requests you make, to apply usage limits for your plan.</li>
+    <li>
+      <strong>What is sent:</strong> the photo (with location data removed) or the text you typed. For coach answers,
+      workout plans and recipes, the app also sends a short <strong>health summary</strong> so the advice is safe for
+      you: age, gender, height, weight and goal, diet type, allergies and foods to avoid, training notes and injuries,
+      medical conditions, drug allergies and past surgeries, medicines and supplements, your latest vitals and lab
+      results, 7-day averages of resting heart rate, heart-rate variability, sleep, steps and blood oxygen (which may
+      come from Health Connect), and today's readiness score. Your name, email, phone number and emergency contacts are
+      never included.
+    </li>
+    <li>
+      The request passes through our server (Supabase), which forwards it to Google and keeps only the usage record
+      described in <a href="#information-we-collect">section 3</a>, including a salted one-way hash of your network
+      address used to stop abuse. Your photo, question and health summary are <strong>not</strong> stored on our server.
+    </li>
+    <li>
+      We use Google's paid Gemini API, under which Google processes requests as our service provider and doesn't use
+      them to train its models.
+    </li>
+    <li>
+      Answers to typed-food estimates (for example "2 roti, 100 g paneer"), which are the same for everyone, are kept
+      in a shared cache for up to 30 days without any link to you.
+    </li>
+    <li>
+      If you <strong>report an AI answer</strong> (the Report link under it), that answer's text and your optional note
+      are sent to our server so we can review it.
+    </li>
     <li>AI-generated content can be incomplete or inaccurate. Please use your judgement when acting on it.</li>
   </ul>
   <p class="callout">
@@ -223,6 +285,21 @@ const toc = [
           <td>An encrypted backup file stored in your own Google Drive (see <a href="#google-services">section 8</a>)</td>
         </tr>
         <tr>
+          <td><strong>Open Food Facts</strong></td>
+          <td>Product nutrition lookups, only if you agree to online barcode lookups</td>
+          <td>Only the barcode number you scanned</td>
+        </tr>
+        <tr>
+          <td><strong>GitHub</strong> (free-exercise-db)</td>
+          <td>Exercise demonstration photos</td>
+          <td>None beyond the normal web request for the picture</td>
+        </tr>
+        <tr>
+          <td><strong>Google ML Kit</strong></td>
+          <td>Hindi or Gujarati language pack, downloaded once if you choose that language</td>
+          <td>None. Translation runs on your phone; your text is never sent for translation.</td>
+        </tr>
+        <tr>
           <td><strong>Brevo</strong></td>
           <td>Delivery of transactional emails</td>
           <td>Your email address, name and the content of the transactional email</td>
@@ -261,9 +338,11 @@ const toc = [
     in Android's Health Connect settings.
   </p>
   <p>
-    We use data from Health Connect only to provide and improve FitDecoded's fitness and wellness features for you. We
-    do not sell it, use it for advertising, or share it with third parties except as needed to provide those features,
-    to comply with the law, or with your consent.
+    We use data from Health Connect only to provide FitDecoded's fitness and wellness features to you. It is never
+    sold, never used for advertising, never used to train AI models, and never shared with third parties for their own
+    purposes. It only leaves your phone if you turn on encrypted cloud sync or Google Drive backup, or if you use a
+    cloud AI feature, which sends the 7-day averages listed in <a href="#ai-features">section 6</a> to Google Gemini to
+    answer you.
   </p>
 
   <h3>Google API Services User Data Policy</h3>
@@ -290,21 +369,35 @@ const toc = [
   </p>
   <h3>Security</h3>
   <p>
-    We take reasonable technical and organisational measures to protect your information, including encrypting cloud
-    sync and Google Drive backups on your phone before upload, and limiting access to people and systems that need it. However, no method of
-    transmission or storage is completely secure, and we cannot guarantee absolute security.
+    Everything the app sends travels over an encrypted connection (HTTPS). Cloud sync and Google Drive backups are
+    encrypted on your phone before upload (AES-256-GCM, with a key derived from your passphrase), so we can't read
+    them. On our server, access rules let each account reach only its own data, and only our team can see service
+    records. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute
+    security.
   </p>
   <h3>Retention</h3>
-  <p>
-    We keep your account and cloud data on our servers while your account is active.
-  </p>
+  <p>On our server, we keep data only as long as below. Expired records are deleted automatically every night.</p>
   <ul>
-    <li><strong>After account deletion:</strong> your account and the cloud data linked to it are deleted within 30 days.</li>
-    <li><strong>Crash records and AI usage logs:</strong> kept for up to 90 days, then deleted.</li>
+    <li><strong>Account and encrypted sync file:</strong> until you delete your account, then deleted straight away.</li>
+    <li><strong>Network-address hashes</strong> (free trial and AI abuse checks, issue-report spam limits): 7 days.</li>
+    <li><strong>Server request logs</strong> (function, install ID, app version, result and timing): 30 days.</li>
+    <li><strong>Shared answer cache</strong> for typed-food estimates: 30 days.</li>
+    <li><strong>AI usage records:</strong> 13 months, for monthly cost accounting and fair-use limits.</li>
+    <li><strong>Crash reports, app-issue reports and reported AI answers:</strong> 12 months.</li>
+    <li><strong>Optional usage analytics counts:</strong> 12 months.</li>
     <li>
-      <strong>Legal records:</strong> we may keep limited records for longer where the law requires us to, for example
-      records of transactions.
+      <strong>Install records</strong> (install ID, app version, phone model, Pro status, gym link): while the service
+      runs. When you delete your account, your email and account ID are removed from them.
     </li>
+    <li>
+      <strong>Free-trial record</strong> (the one-way hash of the device ID): kept so the free trial can't be repeated on
+      the same phone (fraud prevention), with no link to your account after you delete it.
+    </li>
+    <li>
+      <strong>Purchase records:</strong> as long as tax and accounting law requires, no longer linked to your account
+      after you delete it.
+    </li>
+    <li><strong>Consent records:</strong> kept as proof of consent, no longer linked to your account after you delete it.</li>
   </ul>
   <p>
     Data stored only on your phone or in your own Google Drive stays under your control.
@@ -345,16 +438,20 @@ const toc = [
   <p>You can delete your FitDecoded account and its data at any time.</p>
   <ul>
     <li>
-      <strong>In the app:</strong> open the <em>Account</em> screen and tap <em>Delete account</em>. This deletes your
-      account and the cloud data linked to it from our servers within 30 days.
+      <strong>In the app:</strong> go to <em>Profile › Sync settings › Delete account</em> and confirm. This deletes
+      your account and your encrypted cloud-sync file from our servers straight away.
     </li>
     <li>
       <strong>By email:</strong> if you no longer have the app, send a request to
       <a href={privacyMail('FitDecoded account deletion request')}>{SUPPORT_EMAIL}</a> with the subject "FitDecoded
-      account deletion request", from the email address linked to your account. We will verify the request and delete
-      your account and cloud data.
+      account deletion request", from the email address linked to your account. We will verify the request, delete
+      your account and cloud data within 30 days, and confirm by email.
     </li>
   </ul>
+  <p>
+    What is deleted and what is kept is listed on our <a href="/delete-account">Delete your FitDecoded account</a> page
+    and in <a href="#storage-security-retention">section 9</a>.
+  </p>
   <p>
     Deletion is permanent and cannot be undone. Data stored only on your phone is removed when you uninstall the app.
     A Google Drive backup is stored in your own Drive; you can delete it under <em>Settings › Manage apps</em> in Google

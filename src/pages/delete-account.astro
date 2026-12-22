@@ -1,0 +1,87 @@
+---
+/**
+ * FitDecoded account deletion page: the public URL given in Play Console's Data safety form
+ * ("Delete account URL"). Must explain how to delete an account without the app installed.
+ * Keep it in step with the app's privacy policy and docs/PRIVACY_POLICY.md in the FitDecoded repo.
+ */
+import LegalPage from '../components/LegalPage.astro';
+import { COMPANY, SUPPORT_EMAIL, mailto } from '../data/site';
+
+const deleteMail = mailto('Delete my FitDecoded account', undefined, SUPPORT_EMAIL);
+
+const toc = [
+  { id: 'in-the-app', label: 'In the app' },
+  { id: 'without-the-app', label: 'Without the app' },
+  { id: 'what-is-deleted', label: 'What is deleted' },
+  { id: 'what-is-kept', label: 'What is kept' },
+];
+---
+
+<LegalPage
+  title="Delete your FitDecoded account"
+  seoTitle="Delete your FitDecoded account | VERIQON TECHNOLOGIES"
+  eyebrow="FitDecoded · Account"
+  description="How to delete your FitDecoded account and data, with or without the app, and what is deleted or kept."
+  updated="22 December 2026"
+  toc={toc}
+>
+  <p>
+    This page is for <strong>FitDecoded</strong> (Android app <code>com.fitdecoded.india</code>) by {COMPANY.name}.
+  </p>
+
+  <h2 id="in-the-app">In the app (fastest)</h2>
+  <ol>
+    <li>Open FitDecoded.</li>
+    <li>Go to <em>Profile › Sync settings › Delete account</em>.</li>
+    <li>Confirm. Your account and your encrypted cloud-sync file are deleted straight away.</li>
+  </ol>
+  <p>
+    To also erase everything stored on your phone, use <em>Profile › Settings › Privacy &amp; Data › Reset app</em>, or
+    uninstall the app.
+  </p>
+
+  <h2 id="without-the-app">Without the app</h2>
+  <p>
+    Email <a href={deleteMail}>{SUPPORT_EMAIL}</a> from the email address you signed up with, with the subject
+    <strong>"Delete my FitDecoded account"</strong>. We verify the request, delete your account within 30 days, and
+    confirm by email.
+  </p>
+
+  <h2 id="what-is-deleted">What is deleted</h2>
+  <ul>
+    <li>Your account (email and sign-in details).</li>
+    <li>Your encrypted cloud-sync file.</li>
+    <li>
+      Your account's gym link, and your email and account ID on our install records. The anonymous install ID that
+      remains holds no personal details.
+    </li>
+  </ul>
+
+  <h2 id="what-is-kept">What is kept, and for how long</h2>
+  <ul>
+    <li>
+      <strong>Purchase records</strong> (order ID, plan, price, date): kept only as long as tax and accounting law
+      requires, no longer linked to your account.
+    </li>
+    <li>
+      <strong>Consent records</strong> (which consents you gave or withdrew, and when): kept as proof of consent, no
+      longer linked to your account.
+    </li>
+    <li>
+      <strong>Free-trial record</strong> (a one-way hash of the phone's app ID): kept to stop the free trial being
+      repeated on the same phone (fraud prevention), no longer linked to your account.
+    </li>
+    <li>
+      <strong>Service records tied to the anonymous install ID:</strong> AI usage up to 13 months; crash reports, issue
+      reports and reported AI answers up to 12 months; request logs 30 days. They hold no email or account ID.
+    </li>
+  </ul>
+  <p>
+    Health and fitness data is stored on your phone, not on our servers (apart from your encrypted sync file, which is
+    deleted). A Google Drive backup is stored in your own Drive; delete it under <em>Settings › Manage apps</em> in
+    Google Drive. A subscription is cancelled separately in Google Play › Payments &amp; subscriptions.
+  </p>
+  <p>
+    See the full <a href="/privacy-policy">FitDecoded Privacy Policy</a> for details.
+  </p>
+</LegalPage>
