@@ -26,6 +26,10 @@ export const CONTACT_EMAIL = 'hello@veriqontechnologies.in';
 /** Privacy, data protection and product support requests. */
 export const SUPPORT_EMAIL = 'support@veriqontechnologies.in';
 
+/** Registered business address and grievance officer (required in privacy notices under Indian IT rules). */
+export const COMPANY_ADDRESS = '102, Girdhari Chambers, Nava Road, Khergam, Gujarat 396040, India';
+export const GRIEVANCE_OFFICER = 'Mrudul Raval';
+
 export type ProductId = 'valtrix' | 'fitdecoded';
 
 export interface Product {

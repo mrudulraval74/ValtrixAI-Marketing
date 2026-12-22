@@ -1,6 +1,6 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
-import { COMPANY, SUPPORT_EMAIL, mailto } from '../data/site';
+import { COMPANY, COMPANY_ADDRESS, GRIEVANCE_OFFICER, SUPPORT_EMAIL, mailto } from '../data/site';
 
 const toc = [
   { id: 'who-we-are', label: 'Who we are' },
@@ -19,7 +19,7 @@ const toc = [
 <LegalPage
   title="Website Privacy Notice"
   description="How VERIQON TECHNOLOGIES handles personal information across its website and its products, VERIQON ONE and FitDecoded."
-  updated="20 December 2026"
+  updated="22 December 2026"
   toc={toc}
 >
   <h2 id="who-we-are">Who we are</h2>
@@ -64,8 +64,9 @@ const toc = [
 
   <h2 id="sharing">Sharing</h2>
   <p>
-    We share personal information only with service providers that help us operate this website (such as our hosting
-    provider), or where we are required to by law.
+    We do not sell personal information. We share it only with service providers that help us operate this website —
+    our hosting provider (Render) and our content delivery and security provider (Cloudflare) — and Google Fonts as
+    described above, or where we are required to by law.
   </p>
 
   <h2 id="retention">Retention & security</h2>
@@ -90,5 +91,9 @@ const toc = [
   <p>
     For privacy questions or requests, email <a href={mailto('Privacy request', undefined, SUPPORT_EMAIL)}>{SUPPORT_EMAIL}</a> with the subject
     "Privacy request", or use our <a href="/contact?topic=privacy">contact form</a>.
+  </p>
+  <p>
+    <strong>Grievance officer:</strong> {GRIEVANCE_OFFICER}, {COMPANY.name},
+    {COMPANY_ADDRESS}. Email: <a href={mailto('Privacy grievance', undefined, SUPPORT_EMAIL)}>{SUPPORT_EMAIL}</a>.
   </p>
 </LegalPage>

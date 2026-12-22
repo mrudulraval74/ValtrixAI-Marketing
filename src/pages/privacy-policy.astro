@@ -4,11 +4,9 @@
  * branding page and inside the app. Statements here must match what the app actually does.
  */
 import LegalPage from '../components/LegalPage.astro';
-import { COMPANY, CONTACT_EMAIL, SUPPORT_EMAIL, mailto } from '../data/site';
+import { COMPANY, COMPANY_ADDRESS, CONTACT_EMAIL, GRIEVANCE_OFFICER, SUPPORT_EMAIL, mailto } from '../data/site';
 
 const privacyMail = (subject: string) => mailto(subject, undefined, SUPPORT_EMAIL);
-
-const GRIEVANCE_OFFICER = 'Mrudul Raval';
 
 const toc = [
   { id: 'introduction', label: '1. Introduction' },
@@ -411,7 +409,7 @@ const toc = [
     Name: {GRIEVANCE_OFFICER}<br />
     Email: <a href={privacyMail('FitDecoded grievance')}>{SUPPORT_EMAIL}</a><br />
     {COMPANY.name}<br />
-    Address: 102, Girdhari Chambers, Nava Road, Khergam, Gujarat 396040, India
+    Address: {COMPANY_ADDRESS}
   </p>
   <p>
     For general questions about {COMPANY.name} that are not about privacy, email
