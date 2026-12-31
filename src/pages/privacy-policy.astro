@@ -34,8 +34,8 @@ const toc = [
   seoTitle="Privacy Policy | FitDecoded - VERIQON TECHNOLOGIES"
   eyebrow="FitDecoded · Legal"
   description="Read how FitDecoded, the AI-powered fitness and wellness app by VERIQON TECHNOLOGIES, collects, uses, shares and protects your personal information, and how to access, correct or delete it."
-  effective="22 December 2026"
-  updated="22 December 2026"
+  effective="30 December 2026"
+  updated="31 December 2026"
   toc={toc}
 >
   <h2 id="introduction">1. Introduction</h2>
@@ -162,7 +162,7 @@ const toc = [
   <p>
     If the app crashes, the technical details (app version, phone model, Android version and the error) are saved on
     your phone. Nothing is sent unless you choose <strong>Send report</strong>; the report then goes to our own backend
-    (Supabase) and contains no health data, name or email. You can also report an app issue from the bug icon in a
+    (Supabase) and contains no health data, name or email. You can also report an app issue from the ⋯ menu in a
     page's top bar: the page, issue type, your description, app version, phone model, Android version, language and
     install ID are sent when you tap <strong>Send report</strong>. FitDecoded does not include any third-party
     analytics, crash-reporting or advertising SDKs.
@@ -213,7 +213,7 @@ const toc = [
     <li>
       Cloud AI is <strong>off by default</strong>. Nothing is sent until you give explicit consent (the first time you
       use an AI feature, or in <em>Settings › AI features</em>, where you can also withdraw it), and then only when you
-      tap Analyse, Scan, Generate or Ask. Body-photo analysis asks for confirmation every time.
+      tap Analyse, Scan, Search, Generate or Ask. Body-photo analysis asks for confirmation every time.
     </li>
     <li>
       <strong>What is sent:</strong> the photo (with location data removed) or the text you typed. For coach answers,
@@ -236,6 +236,13 @@ const toc = [
     <li>
       Answers to typed-food estimates (for example "2 roti, 100 g paneer"), which are the same for everyone, are kept
       in a shared cache for up to 30 days without any link to you.
+    </li>
+    <li>
+      <strong>Internet search for a food that isn't in the list:</strong> when you tap Search with AI on a food you
+      typed, Google Gemini may use Google Search to find its nutrition values. Only the food text you typed and your
+      diet type are sent, never your health summary. Google keeps that text and the answer for 30 days to provide and
+      test this search. These answers are not put in our shared cache. The app shows you the websites used; opening one
+      takes you to that site, which has its own privacy policy.
     </li>
     <li>
       If you <strong>report an AI answer</strong> (the Report link under it), that answer's text and your optional note
@@ -271,7 +278,7 @@ const toc = [
         </tr>
         <tr>
           <td><strong>Google (Gemini API)</strong></td>
-          <td>Generating AI insights and meal analysis</td>
+          <td>Generating AI insights and meal analysis, and searching the internet for foods that aren't in the app's list</td>
           <td>The content of AI requests you make, including food photos you submit for analysis</td>
         </tr>
         <tr>
@@ -381,7 +388,7 @@ const toc = [
     <li><strong>Account and encrypted sync file:</strong> until you delete your account, then deleted straight away.</li>
     <li><strong>Network-address hashes</strong> (free trial and AI abuse checks, issue-report spam limits): 7 days.</li>
     <li><strong>Server request logs</strong> (function, install ID, app version, result and timing): 30 days.</li>
-    <li><strong>Shared answer cache</strong> for typed-food estimates: 30 days.</li>
+    <li><strong>Shared answer cache</strong> for typed-food estimates made without an internet search: 30 days.</li>
     <li><strong>AI usage records:</strong> 13 months, for monthly cost accounting and fair-use limits.</li>
     <li><strong>Crash reports, app-issue reports and reported AI answers:</strong> 12 months.</li>
     <li><strong>Optional usage analytics counts:</strong> 12 months.</li>
